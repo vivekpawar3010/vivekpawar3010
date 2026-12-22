@@ -1,92 +1,296 @@
 [
   {
-    "id": "habit-dsa-breakthrough",
-    "title": "Complete DSA Breakthrough & Skill Up Every Week",
-    "category": "Streak",
+    "id": "task-1793936049899",
+    "title": "Just do something today",
+    "category": "General",
     "priority": "High",
-    "status": "in_progress",
+    "status": "todo",
+    "dueDate": "Today",
     "goalDays": 30,
     "currentStreak": 0,
     "bestStreak": 0,
-    "why": "To become the best in logical & problem-solving skills to crack high-package roles at top MNCs.",
-    "minimumAction": "Read New / Old topic of DSA everyday (Minimum 10 min habit easier). Scale up to 1-2 problems.",
-    "timerMinutes": 10,
-    "environmentCue": "Dedicated notebook for topics read + next day's queue; phone kept aside; tracked strictly in Portfolio Task Manager.",
-    "weeklyReward": "Calculate weekly progress in every 7 days and eat something tasty based on improvement.",
-    "penaltyRule": "Miss Once, Not Twice: If missed 2nd day, DRY WEEK starts immediately (No sweets, no junk food, no parties, no chai for 7 days).",
-    "affirmation": "I am the best in DSA.",
-    "topicsMasterList": [
-      {
-        "name": "Arrays & Strings",
-        "status": "mastered"
-      },
-      {
-        "name": "Two Pointers & Sliding Window",
-        "status": "in_progress"
-      },
-      {
-        "name": "Binary Search",
-        "status": "pending"
-      },
-      {
-        "name": "Linked Lists & Doubly Linked Lists",
-        "status": "pending"
-      },
-      {
-        "name": "Stacks & Queues",
-        "status": "pending"
-      },
-      {
-        "name": "Trees & Binary Search Trees",
-        "status": "pending"
-      },
-      {
-        "name": "Graphs (BFS, DFS & Topological Sort)",
-        "status": "pending"
-      },
-      {
-        "name": "Dynamic Programming (1D & 2D)",
-        "status": "pending"
-      },
-      {
-        "name": "Greedy Algorithms & Heaps",
-        "status": "pending"
-      },
-      {
-        "name": "Tries & Advanced Data Structures",
-        "status": "pending"
-      }
-    ],
-    "nextDayQueue": "Two Pointers & Sliding Window edge cases",
-    "fields": [
-      {
-        "id": "f_num",
-        "label": "Problems Solved",
-        "type": "number",
-        "target": "2"
-      },
-      {
-        "id": "f_topics",
-        "label": "Topics & Concepts Read",
-        "type": "topics",
-        "target": "Sliding Window, Binary Search"
-      },
-      {
-        "id": "f_notes",
-        "label": "Daily Reflection & Breakthrough",
-        "type": "text",
-        "target": "Key insights from notebook"
-      }
-    ],
+    "lastChecked": null,
     "weeklyPoints": 0,
     "totalPoints": 0,
+    "extraData": "{\"fields\":[],\"goalDays\":30,\"currentStreak\":0,\"bestStreak\":0,\"lastCheckedDate\":null,\"dailyLog\":\"\",\"history\":[],\"weeklyPoints\":0,\"totalPoints\":0}",
+    "createdAt": "2026-11-06T03:34:09.900Z",
+    "updatedAt": "2026-11-06T03:34:09.900Z",
+    "fields": [],
     "lastCheckedDate": null,
     "dailyLog": "",
     "history": [],
-    "dueDate": "30-Day Goal",
-    "createdAt": "2026-11-03T04:22:15.801Z",
-    "updatedAt": "2026-11-03T14:51:23.845Z",
     "lastEvaluatedDate": null,
+    "why": "",
+    "minimumAction": "",
+    "timerMinutes": 10,
+    "environmentCue": "",
+    "weeklyReward": "",
+    "penaltyRule": "Miss Once, Not Twice: If missed 2nd day, DRY WEEK starts immediately.",
+    "affirmation": "",
+    "topicsMasterList": [],
+    "nextDayQueue": "",
+    "missedDaysCount": 0,
+    "isWarning": false,
+    "isDryWeek": false
+  },
+  {
+    "id": "habit-exercise-sleep",
+    "title": "EveryDay Exercise & 6–7 Hours of Quality Sleep",
+    "category": "Streak",
+    "priority": "High",
+    "status": "in_progress",
+    "dueDate": "{\"fields\":[{\"id\":\"f_num\",\"label\":\"Workout Sets Completed (Push-ups/Squats/Plank)\",\"type\":\"number\",\"target\":\"12\"},{\"id\":\"f_topics\",\"label\":\"Exercises Done & Sleep Hours\",\"type\":\"topics\",\"target\":\"Push-ups, Squats, Plank, 7h Sleep\"},{\"id\":\"f_notes\",\"label\":\"Physical State & Energy Reflection\",\"type\":\"text\",\"target\":\"Energy levels & muscle recovery note\"}],\"goalDays\":30,\"currentStreak\":1,\"bestStreak\":2,\"lastCheckedDate\":\"2026-12-22\",\"dailyLog\":\"Check-in completed\",\"history\":[{\"id\":\"log-1793930518174\",\"date\":\"2026-11-06\",\"note\":\"Streak check-in completed.\",\"topics\":[],\"fieldValues\":{},\"completed\":true,\"updatedAt\":\"2026-11-06T02:01:58.174Z\"},{\"id\":\"log-1794020216322\",\"date\":\"2026-11-07\",\"note\":\"Check-in completed\",\"topics\":[],\"fieldValues\":{},\"completed\":true,\"updatedAt\":\"2026-11-07T02:56:56.322Z\"},{\"id\":\"log-1797949622746\",\"date\":\"2026-12-22\",\"note\":\"Check-in completed\",\"topics\":[],\"fieldValues\":{},\"completed\":true,\"updatedAt\":\"2026-12-22T14:27:02.746Z\"}],\"weeklyPoints\":30,\"totalPoints\":0,\"why\":\"To build a strong, muscular, and healthy body for myself and my future family.\",\"minimumAction\":\"Push-ups (3 × 10–15), Squats (3 × 15), Plank (3 × 30 sec), Pull-ups (3 × 5), eat healthy, and lock in 6–7 hours of sleep.\",\"timerMinutes\":30,\"environmentCue\":\"Play fixed workout music and train for 30–60 minutes.\",\"weeklyReward\":\"Analyze physique/strength progress every 7 days and buy something healthy.\",\"penaltyRule\":\"Miss Once, Not Twice: If missed 2nd day, DRY WEEK (No sweets/junk/chai/parties) + 2X TRAINING WEEK (Double workout sets/volume for 7 days) starts immediately.\",\"affirmation\":\"I have the best physique and powerful muscles with an attractive body.\",\"topicsMasterList\":[{\"name\":\"Push-ups Protocol (3 × 10–15 reps)\",\"status\":\"mastered\"},{\"name\":\"Squats Protocol (3 × 15 reps)\",\"status\":\"mastered\"},{\"name\":\"Plank Core Hold (3 × 30 sec)\",\"status\":\"mastered\"},{\"name\":\"Pull-ups Protocol (3 × 5 reps)\",\"status\":\"pending\"},{\"name\":\"6–7 Hours Sleep & Circadian Routine\",\"status\":\"pending\"},{\"name\":\"High-Protein Clean Nutrition\",\"status\":\"pending\"}],\"nextDayQueue\":\"Morning Calisthenics: Push-ups + Plank + Pull-ups\"}",
+    "goalDays": 30,
+    "currentStreak": 1,
+    "bestStreak": 2,
+    "lastChecked": "2026-12-22",
+    "weeklyPoints": 30,
+    "totalPoints": 0,
+    "extraData": "{\"fields\":[{\"id\":\"f_num\",\"label\":\"Workout Sets Completed (Push-ups/Squats/Plank)\",\"type\":\"number\",\"target\":\"12\"},{\"id\":\"f_topics\",\"label\":\"Exercises Done & Sleep Hours\",\"type\":\"topics\",\"target\":\"Push-ups, Squats, Plank, 7h Sleep\"},{\"id\":\"f_notes\",\"label\":\"Physical State & Energy Reflection\",\"type\":\"text\",\"target\":\"Energy levels & muscle recovery note\"}],\"goalDays\":30,\"currentStreak\":1,\"bestStreak\":2,\"lastCheckedDate\":\"2026-12-22\",\"dailyLog\":\"Check-in completed\",\"history\":[{\"id\":\"log-1793930518174\",\"date\":\"2026-11-06\",\"note\":\"Streak check-in completed.\",\"topics\":[],\"fieldValues\":{},\"completed\":true,\"updatedAt\":\"2026-11-06T02:01:58.174Z\"},{\"id\":\"log-1794020216322\",\"date\":\"2026-11-07\",\"note\":\"Check-in completed\",\"topics\":[],\"fieldValues\":{},\"completed\":true,\"updatedAt\":\"2026-11-07T02:56:56.322Z\"},{\"id\":\"log-1797949622746\",\"date\":\"2026-12-22\",\"note\":\"Check-in completed\",\"topics\":[],\"fieldValues\":{},\"completed\":true,\"updatedAt\":\"2026-12-22T14:27:02.746Z\"}],\"weeklyPoints\":30,\"totalPoints\":0,\"why\":\"To build a strong, muscular, and healthy body for myself and my future family.\",\"minimumAction\":\"Push-ups (3 × 10–15), Squats (3 × 15), Plank (3 × 30 sec), Pull-ups (3 × 5), eat healthy, and lock in 6–7 hours of sleep.\",\"timerMinutes\":30,\"environmentCue\":\"Play fixed workout music and train for 30–60 minutes.\",\"weeklyReward\":\"Analyze physique/strength progress every 7 days and buy something healthy.\",\"penaltyRule\":\"Miss Once, Not Twice: If missed 2nd day, DRY WEEK (No sweets/junk/chai/parties) + 2X TRAINING WEEK (Double workout sets/volume for 7 days) starts immediately.\",\"affirmation\":\"I have the best physique and powerful muscles with an attractive body.\",\"topicsMasterList\":[{\"name\":\"Push-ups Protocol (3 × 10–15 reps)\",\"status\":\"mastered\"},{\"name\":\"Squats Protocol (3 × 15 reps)\",\"status\":\"mastered\"},{\"name\":\"Plank Core Hold (3 × 30 sec)\",\"status\":\"mastered\"},{\"name\":\"Pull-ups Protocol (3 × 5 reps)\",\"status\":\"pending\"},{\"name\":\"6–7 Hours Sleep & Circadian Routine\",\"status\":\"pending\"},{\"name\":\"High-Protein Clean Nutrition\",\"status\":\"pending\"}],\"nextDayQueue\":\"Morning Calisthenics: Push-ups + Plank + Pull-ups\"}",
+    "createdAt": "2026-11-03T04:58:36.757Z",
+    "updatedAt": "2026-12-22T14:27:02.747Z",
+    "fields": [
+      {
+        "id": "f_num",
+        "label": "Workout Sets Completed (Push-ups/Squats/Plank)",
+        "type": "number",
+        "target": "12"
+      },
+      {
+        "id": "f_topics",
+        "label": "Exercises Done & Sleep Hours",
+        "type": "topics",
+        "target": "Push-ups, Squats, Plank, 7h Sleep"
+      },
+      {
+        "id": "f_notes",
+        "label": "Physical State & Energy Reflection",
+        "type": "text",
+        "target": "Energy levels & muscle recovery note"
+      }
+    ],
+    "lastCheckedDate": "2026-12-22",
+    "dailyLog": "Check-in completed",
+    "history": [
+      {
+        "id": "log-1793930518174",
+        "date": "2026-11-06",
+        "note": "Streak check-in completed.",
+        "topics": [],
+        "fieldValues": {},
+        "completed": true,
+        "updatedAt": "2026-11-06T02:01:58.174Z"
+      },
+      {
+        "id": "log-1794020216322",
+        "date": "2026-11-07",
+        "note": "Check-in completed",
+        "topics": [],
+        "fieldValues": {},
+        "completed": true,
+        "updatedAt": "2026-11-07T02:56:56.322Z"
+      },
+      {
+        "id": "log-1797949622746",
+        "date": "2026-12-22",
+        "note": "Check-in completed",
+        "topics": [],
+        "fieldValues": {},
+        "completed": true,
+        "updatedAt": "2026-12-22T14:27:02.746Z"
+      }
+    ],
+    "lastEvaluatedDate": null,
+    "why": "To build a strong, muscular, and healthy body for myself and my future family.",
+    "minimumAction": "Push-ups (3 × 10–15), Squats (3 × 15), Plank (3 × 30 sec), Pull-ups (3 × 5), eat healthy, and lock in 6–7 hours of sleep.",
+    "timerMinutes": 30,
+    "environmentCue": "Play fixed workout music and train for 30–60 minutes.",
+    "weeklyReward": "Analyze physique/strength progress every 7 days and buy something healthy.",
+    "penaltyRule": "Miss Once, Not Twice: If missed 2nd day, DRY WEEK (No sweets/junk/chai/parties) + 2X TRAINING WEEK (Double workout sets/volume for 7 days) starts immediately.",
+    "affirmation": "I have the best physique and powerful muscles with an attractive body.",
+    "topicsMasterList": [
+      {
+        "name": "Push-ups Protocol (3 × 10–15 reps)",
+        "status": "mastered"
+      },
+      {
+        "name": "Squats Protocol (3 × 15 reps)",
+        "status": "mastered"
+      },
+      {
+        "name": "Plank Core Hold (3 × 30 sec)",
+        "status": "mastered"
+      },
+      {
+        "name": "Pull-ups Protocol (3 × 5 reps)",
+        "status": "pending"
+      },
+      {
+        "name": "6–7 Hours Sleep & Circadian Routine",
+        "status": "pending"
+      },
+      {
+        "name": "High-Protein Clean Nutrition",
+        "status": "pending"
+      }
+    ],
+    "nextDayQueue": "Morning Calisthenics: Push-ups + Plank + Pull-ups",
+    "missedDaysCount": 0,
+    "isWarning": false,
+    "isDryWeek": false
+  },
+  {
+    "id": "habit-career-communication",
+    "title": "Career Focus: Interview, Presentation & Communication Skill Up",
+    "category": "Streak",
+    "priority": "High",
+    "status": "in_progress",
+    "dueDate": "30-Day Goal",
+    "goalDays": 30,
+    "currentStreak": 0,
+    "bestStreak": 0,
+    "lastChecked": null,
+    "weeklyPoints": 0,
+    "totalPoints": 0,
+    "extraData": "{\"fields\":[{\"id\":\"f_num\",\"label\":\"Mock Scenarios / Sessions Practiced\",\"type\":\"number\",\"target\":\"1\"},{\"id\":\"f_topics\",\"label\":\"Frameworks & Scenarios Practiced\",\"type\":\"topics\",\"target\":\"STAR Framework, Negotiation, Vocal Delivery\"},{\"id\":\"f_notes\",\"label\":\"Communication Breakthroughs & Feedback\",\"type\":\"text\",\"target\":\"Observations on vocal tone & pacing\"}],\"goalDays\":30,\"currentStreak\":0,\"bestStreak\":0,\"lastCheckedDate\":null,\"dailyLog\":\"\",\"history\":[],\"weeklyPoints\":0,\"totalPoints\":0,\"why\":\"To communicate & present skills in front of anyone to project capability and unshakeable confidence.\",\"minimumAction\":\"Watch a video or practice speaking with an AI/peer to simulate scenarios & learn new communication/negotiation frameworks daily (15 min).\",\"timerMinutes\":15,\"environmentCue\":\"Close everything except mobile/device and communicate clearly with full vocal presence.\",\"weeklyReward\":\"Review communication breakthroughs every 7 days and reward yourself.\",\"penaltyRule\":\"Miss Once, Not Twice: If missed 2nd day, DRY WEEK starts immediately (No sweets, no junk food, no parties, no chai for 7 days).\",\"affirmation\":\"I am the best in negotiation and communication.\",\"topicsMasterList\":[{\"name\":\"Technical System Design Pitch\",\"status\":\"in_progress\"},{\"name\":\"Behavioral Interview STAR Framework\",\"status\":\"pending\"},{\"name\":\"Salary Negotiation & Value Framing\",\"status\":\"pending\"},{\"name\":\"High-Impact Demo & Presentation Delivery\",\"status\":\"pending\"},{\"name\":\"Confident Vocal Delivery & Executive Presence\",\"status\":\"pending\"},{\"name\":\"Active Listening & Question Asking Frameworks\",\"status\":\"pending\"}],\"nextDayQueue\":\"Practice 2-minute architectural elevator pitch\"}",
+    "createdAt": "2026-11-03T04:58:36.665Z",
+    "updatedAt": "2026-11-03T04:58:36.665Z",
+    "fields": [
+      {
+        "id": "f_num",
+        "label": "Mock Scenarios / Sessions Practiced",
+        "type": "number",
+        "target": "1"
+      },
+      {
+        "id": "f_topics",
+        "label": "Frameworks & Scenarios Practiced",
+        "type": "topics",
+        "target": "STAR Framework, Negotiation, Vocal Delivery"
+      },
+      {
+        "id": "f_notes",
+        "label": "Communication Breakthroughs & Feedback",
+        "type": "text",
+        "target": "Observations on vocal tone & pacing"
+      }
+    ],
+    "lastCheckedDate": null,
+    "dailyLog": "",
+    "history": [],
+    "lastEvaluatedDate": null,
+    "why": "To communicate & present skills in front of anyone to project capability and unshakeable confidence.",
+    "minimumAction": "Watch a video or practice speaking with an AI/peer to simulate scenarios & learn new communication/negotiation frameworks daily (15 min).",
+    "timerMinutes": 15,
+    "environmentCue": "Close everything except mobile/device and communicate clearly with full vocal presence.",
+    "weeklyReward": "Review communication breakthroughs every 7 days and reward yourself.",
+    "penaltyRule": "Miss Once, Not Twice: If missed 2nd day, DRY WEEK starts immediately (No sweets, no junk food, no parties, no chai for 7 days).",
+    "affirmation": "I am the best in negotiation and communication.",
+    "topicsMasterList": [
+      {
+        "name": "Technical System Design Pitch",
+        "status": "in_progress"
+      },
+      {
+        "name": "Behavioral Interview STAR Framework",
+        "status": "pending"
+      },
+      {
+        "name": "Salary Negotiation & Value Framing",
+        "status": "pending"
+      },
+      {
+        "name": "High-Impact Demo & Presentation Delivery",
+        "status": "pending"
+      },
+      {
+        "name": "Confident Vocal Delivery & Executive Presence",
+        "status": "pending"
+      },
+      {
+        "name": "Active Listening & Question Asking Frameworks",
+        "status": "pending"
+      }
+    ],
+    "nextDayQueue": "Practice 2-minute architectural elevator pitch",
+    "missedDaysCount": 0,
+    "isWarning": false,
+    "isDryWeek": false
+  },
+  {
+    "id": "habit-work-projects",
+    "title": "EveryDay Work On At Least 1–2 Projects",
+    "category": "Streak",
+    "priority": "High",
+    "status": "in_progress",
+    "dueDate": "30-Day Goal",
+    "goalDays": 30,
+    "currentStreak": 0,
+    "bestStreak": 0,
+    "lastChecked": null,
+    "weeklyPoints": 0,
+    "totalPoints": 0,
+    "extraData": "{\"fields\":[{\"id\":\"f_num\",\"label\":\"Features / Fixes Implemented\",\"type\":\"number\",\"target\":\"1\"},{\"id\":\"f_topics\",\"label\":\"Projects Worked On\",\"type\":\"topics\",\"target\":\"Portfolio, Admin Suite, AI Engine\"},{\"id\":\"f_notes\",\"label\":\"Project Changelog & Analysis\",\"type\":\"text\",\"target\":\"Key improvements made today\"}],\"goalDays\":30,\"currentStreak\":0,\"bestStreak\":0,\"lastCheckedDate\":null,\"dailyLog\":\"\",\"history\":[],\"weeklyPoints\":0,\"totalPoints\":0,\"why\":\"To become a top-tier software engineer and build useful, production-grade software products.\",\"minimumAction\":\"20 minutes of system analysis, feature coding, or code review every single day.\",\"timerMinutes\":20,\"environmentCue\":\"Close all unrelated tabs/apps and play fixed focus music to update and analyze projects.\",\"weeklyReward\":\"In every 7 days audit project changelog; eat something tasty, buy something, or play/watch something you want.\",\"penaltyRule\":\"Miss Once, Not Twice: If missed 2nd day, DRY WEEK starts immediately (No sweets, no junk food, no parties, no chai for 7 days).\",\"affirmation\":\"I am the best at analyzing and improving projects.\",\"topicsMasterList\":[{\"name\":\"Vivek Pawar Portfolio & Admin Suite\",\"status\":\"in_progress\"},{\"name\":\"AI Portfolio Engine & Workflow Automation\",\"status\":\"pending\"},{\"name\":\"Production SaaS MVP Architecture\",\"status\":\"pending\"},{\"name\":\"Codebase Refactoring & Performance Audits\",\"status\":\"pending\"},{\"name\":\"API Contract Testing & Security Hardening\",\"status\":\"pending\"},{\"name\":\"Database Schema Migration & Index Tuning\",\"status\":\"pending\"}],\"nextDayQueue\":\"Refactor API route response handling & error boundaries\"}",
+    "createdAt": "2026-11-03T04:58:36.582Z",
+    "updatedAt": "2026-11-03T04:58:36.582Z",
+    "fields": [
+      {
+        "id": "f_num",
+        "label": "Features / Fixes Implemented",
+        "type": "number",
+        "target": "1"
+      },
+      {
+        "id": "f_topics",
+        "label": "Projects Worked On",
+        "type": "topics",
+        "target": "Portfolio, Admin Suite, AI Engine"
+      },
+      {
+        "id": "f_notes",
+        "label": "Project Changelog & Analysis",
+        "type": "text",
+        "target": "Key improvements made today"
+      }
+    ],
+    "lastCheckedDate": null,
+    "dailyLog": "",
+    "history": [],
+    "lastEvaluatedDate": null,
+    "why": "To become a top-tier software engineer and build useful, production-grade software products.",
+    "minimumAction": "20 minutes of system analysis, feature coding, or code review every single day.",
+    "timerMinutes": 20,
+    "environmentCue": "Close all unrelated tabs/apps and play fixed focus music to update and analyze projects.",
+    "weeklyReward": "In every 7 days audit project changelog; eat something tasty, buy something, or play/watch something you want.",
+    "penaltyRule": "Miss Once, Not Twice: If missed 2nd day, DRY WEEK starts immediately (No sweets, no junk food, no parties, no chai for 7 days).",
+    "affirmation": "I am the best at analyzing and improving projects.",
+    "topicsMasterList": [
+      {
+        "name": "Vivek Pawar Portfolio & Admin Suite",
+        "status": "in_progress"
+      },
+      {
+        "name": "AI Portfolio Engine & Workflow Automation",
+        "status": "pending"
+      },
+      {
+        "name": "Production SaaS MVP Architecture",
+        "status": "pending"
+      },
+      {
+        "name": "Codebase Refactoring & Performance Audits",
+        "status": "pending"
+      },
+      {
+        "name": "API Contract Testing & Security Hardening",
+        "status": "pending"
+      },
+      {
+        "name": "Database Schema Migration & Index Tuning",
+        "status": "pending"
+      }
+    ],
+    "nextDayQueue": "Refactor API route response handling & error boundaries",
     "missedDaysCount": 0,
     "isWarning": false,
     "isDryWeek": false
@@ -97,9 +301,40 @@
     "category": "Streak",
     "priority": "High",
     "status": "in_progress",
+    "dueDate": "30-Day Goal",
     "goalDays": 30,
     "currentStreak": 0,
     "bestStreak": 0,
+    "lastChecked": null,
+    "weeklyPoints": 0,
+    "totalPoints": 0,
+    "extraData": "{\"fields\":[{\"id\":\"f_num\",\"label\":\"Commits / Modules Completed\",\"type\":\"number\",\"target\":\"1\"},{\"id\":\"f_topics\",\"label\":\"Tech Stack & Architecture Concept\",\"type\":\"topics\",\"target\":\"Next.js 15, PostgreSQL, Redis\"},{\"id\":\"f_notes\",\"label\":\"Coding Reflection & Architecture Notes\",\"type\":\"text\",\"target\":\"Notes on implementation\"}],\"goalDays\":30,\"currentStreak\":0,\"bestStreak\":0,\"lastCheckedDate\":null,\"dailyLog\":\"\",\"history\":[],\"weeklyPoints\":0,\"totalPoints\":0,\"why\":\"To learn & develop new technologies to command higher salaries and land roles at top MNCs.\",\"minimumAction\":\"Do coding or read one core technology/architecture topic everyday (Minimum 10 min habit easier).\",\"timerMinutes\":10,\"environmentCue\":\"Close all distracting apps/tabs and play fixed coding focus music playlist.\",\"weeklyReward\":\"In every 7 days review completed topics list, eat tasty food, or buy something for yourself.\",\"penaltyRule\":\"Miss Once, Not Twice: If missed 2nd day, DRY WEEK starts immediately (No sweets, no junk food, no parties, no chai for 7 days).\",\"affirmation\":\"I am the best at coding and tech.\",\"topicsMasterList\":[{\"name\":\"Next.js 15 & React 19 Server Components\",\"status\":\"in_progress\"},{\"name\":\"Node.js & Microservices Architecture\",\"status\":\"pending\"},{\"name\":\"Database Indexing & Optimization (PostgreSQL)\",\"status\":\"pending\"},{\"name\":\"REST, GraphQL & gRPC APIs\",\"status\":\"pending\"},{\"name\":\"Redis Caching & Message Queues\",\"status\":\"pending\"},{\"name\":\"Docker & Containerization\",\"status\":\"pending\"},{\"name\":\"Distributed System Design & Scalability\",\"status\":\"pending\"},{\"name\":\"CI/CD Pipelines & Cloud Deployment\",\"status\":\"pending\"}],\"nextDayQueue\":\"Server Actions and Streaming in Next.js 15\"}",
+    "createdAt": "2026-11-03T04:58:36.504Z",
+    "updatedAt": "2026-11-03T04:58:36.504Z",
+    "fields": [
+      {
+        "id": "f_num",
+        "label": "Commits / Modules Completed",
+        "type": "number",
+        "target": "1"
+      },
+      {
+        "id": "f_topics",
+        "label": "Tech Stack & Architecture Concept",
+        "type": "topics",
+        "target": "Next.js 15, PostgreSQL, Redis"
+      },
+      {
+        "id": "f_notes",
+        "label": "Coding Reflection & Architecture Notes",
+        "type": "text",
+        "target": "Notes on implementation"
+      }
+    ],
+    "lastCheckedDate": null,
+    "dailyLog": "",
+    "history": [],
+    "lastEvaluatedDate": null,
     "why": "To learn & develop new technologies to command higher salaries and land roles at top MNCs.",
     "minimumAction": "Do coding or read one core technology/architecture topic everyday (Minimum 10 min habit easier).",
     "timerMinutes": 10,
@@ -142,266 +377,132 @@
       }
     ],
     "nextDayQueue": "Server Actions and Streaming in Next.js 15",
-    "fields": [
-      {
-        "id": "f_num",
-        "label": "Commits / Modules Completed",
-        "type": "number",
-        "target": "1"
-      },
-      {
-        "id": "f_topics",
-        "label": "Tech Stack & Architecture Concept",
-        "type": "topics",
-        "target": "Next.js 15, PostgreSQL, Redis"
-      },
-      {
-        "id": "f_notes",
-        "label": "Coding Reflection & Architecture Notes",
-        "type": "text",
-        "target": "Notes on implementation"
-      }
-    ],
-    "weeklyPoints": 0,
-    "totalPoints": 0,
-    "lastCheckedDate": null,
-    "dailyLog": "",
-    "history": [],
-    "dueDate": "30-Day Goal",
-    "createdAt": "2026-11-03T04:25:58.163Z",
-    "updatedAt": "2026-11-03T14:51:23.846Z",
-    "lastEvaluatedDate": null,
     "missedDaysCount": 0,
     "isWarning": false,
     "isDryWeek": false
   },
   {
-    "id": "habit-work-projects",
-    "title": "EveryDay Work On At Least 1–2 Projects",
+    "id": "habit-dsa-breakthrough",
+    "title": "Complete DSA Breakthrough & Skill Up Every Week",
     "category": "Streak",
     "priority": "High",
     "status": "in_progress",
+    "dueDate": "{\"fields\":[{\"id\":\"f_num\",\"label\":\"Problems Solved\",\"type\":\"number\",\"target\":\"2\"},{\"id\":\"f_topics\",\"label\":\"Topics & Concepts Read\",\"type\":\"topics\",\"target\":\"Sliding Window, Binary Search\"},{\"id\":\"f_notes\",\"label\":\"Daily Reflection & Breakthrough\",\"type\":\"text\",\"target\":\"Key insights from notebook\"}],\"goalDays\":30,\"currentStreak\":1,\"bestStreak\":1,\"lastCheckedDate\":\"2026-11-06\",\"dailyLog\":\"Count: 1 | Topics: Java Basics Bitwies Operations | Count: 2 | Topics: Java Basics Bitwies Operations | Soved 2 Que with the help of solutions and revised the all things\",\"history\":[{\"id\":\"log-1793753254063\",\"date\":\"2026-11-04\",\"note\":\"Soved 2 Que with the help of solutions and revised the all things\",\"numberDone\":2,\"topics\":[\"Java Basics Bitwies Operations\"],\"fieldValues\":{},\"completed\":true,\"updatedAt\":\"2026-11-04T00:47:34.063Z\"},{\"id\":\"log-1793936026930\",\"date\":\"2026-11-06\",\"note\":\"Count: 2 | Topics: Java Basics Bitwies Operations | Soved 2 Que with the help of solutions and revised the all things\",\"numberDone\":1,\"topics\":[\"Java Basics Bitwies Operations\"],\"fieldValues\":{},\"completed\":true,\"updatedAt\":\"2026-11-06T03:33:46.930Z\"}],\"weeklyPoints\":20,\"totalPoints\":0,\"why\":\"To become the best in logical & problem-solving skills to crack high-package roles at top MNCs.\",\"minimumAction\":\"Read New / Old topic of DSA everyday (Minimum 10 min habit easier). Scale up to 1-2 problems.\",\"timerMinutes\":10,\"environmentCue\":\"Dedicated notebook for topics read + next day's queue; phone kept aside; tracked strictly in Portfolio Task Manager.\",\"weeklyReward\":\"Calculate weekly progress in every 7 days and eat something tasty based on improvement.\",\"penaltyRule\":\"Miss Once, Not Twice: If missed 2nd day, DRY WEEK starts immediately (No sweets, no junk food, no parties, no chai for 7 days).\",\"affirmation\":\"I am the best in DSA.\",\"topicsMasterList\":[{\"name\":\"Arrays & Strings\",\"status\":\"pending\"},{\"name\":\"Two Pointers & Sliding Window\",\"status\":\"pending\"},{\"name\":\"Binary Search\",\"status\":\"pending\"},{\"name\":\"Linked Lists & Doubly Linked Lists\",\"status\":\"pending\"},{\"name\":\"Stacks & Queues\",\"status\":\"pending\"},{\"name\":\"Trees & Binary Search Trees\",\"status\":\"pending\"},{\"name\":\"Graphs (BFS, DFS & Topological Sort)\",\"status\":\"pending\"},{\"name\":\"Dynamic Programming (1D & 2D)\",\"status\":\"pending\"},{\"name\":\"Greedy Algorithms & Heaps\",\"status\":\"pending\"},{\"name\":\"Tries & Advanced Data Structures\",\"status\":\"pending\"},{\"name\":\"Java Basics Bitwise oprations\",\"status\":\"in_progress\"}],\"nextDayQueue\":\"Two Pointers & Sliding Window edge cases\"}",
     "goalDays": 30,
-    "currentStreak": 0,
-    "bestStreak": 0,
-    "why": "To become a top-tier software engineer and build useful, production-grade software products.",
-    "minimumAction": "20 minutes of system analysis, feature coding, or code review every single day.",
-    "timerMinutes": 20,
-    "environmentCue": "Close all unrelated tabs/apps and play fixed focus music to update and analyze projects.",
-    "weeklyReward": "In every 7 days audit project changelog; eat something tasty, buy something, or play/watch something you want.",
+    "currentStreak": 1,
+    "bestStreak": 1,
+    "lastChecked": "2026-11-06",
+    "weeklyPoints": 20,
+    "totalPoints": 0,
+    "extraData": "{\"fields\":[{\"id\":\"f_num\",\"label\":\"Problems Solved\",\"type\":\"number\",\"target\":\"2\"},{\"id\":\"f_topics\",\"label\":\"Topics & Concepts Read\",\"type\":\"topics\",\"target\":\"Sliding Window, Binary Search\"},{\"id\":\"f_notes\",\"label\":\"Daily Reflection & Breakthrough\",\"type\":\"text\",\"target\":\"Key insights from notebook\"}],\"goalDays\":30,\"currentStreak\":1,\"bestStreak\":1,\"lastCheckedDate\":\"2026-11-06\",\"dailyLog\":\"Count: 1 | Topics: Java Basics Bitwies Operations | Count: 2 | Topics: Java Basics Bitwies Operations | Soved 2 Que with the help of solutions and revised the all things\",\"history\":[{\"id\":\"log-1793753254063\",\"date\":\"2026-11-04\",\"note\":\"Soved 2 Que with the help of solutions and revised the all things\",\"numberDone\":2,\"topics\":[\"Java Basics Bitwies Operations\"],\"fieldValues\":{},\"completed\":true,\"updatedAt\":\"2026-11-04T00:47:34.063Z\"},{\"id\":\"log-1793936026930\",\"date\":\"2026-11-06\",\"note\":\"Count: 2 | Topics: Java Basics Bitwies Operations | Soved 2 Que with the help of solutions and revised the all things\",\"numberDone\":1,\"topics\":[\"Java Basics Bitwies Operations\"],\"fieldValues\":{},\"completed\":true,\"updatedAt\":\"2026-11-06T03:33:46.930Z\"}],\"weeklyPoints\":20,\"totalPoints\":0,\"why\":\"To become the best in logical & problem-solving skills to crack high-package roles at top MNCs.\",\"minimumAction\":\"Read New / Old topic of DSA everyday (Minimum 10 min habit easier). Scale up to 1-2 problems.\",\"timerMinutes\":10,\"environmentCue\":\"Dedicated notebook for topics read + next day's queue; phone kept aside; tracked strictly in Portfolio Task Manager.\",\"weeklyReward\":\"Calculate weekly progress in every 7 days and eat something tasty based on improvement.\",\"penaltyRule\":\"Miss Once, Not Twice: If missed 2nd day, DRY WEEK starts immediately (No sweets, no junk food, no parties, no chai for 7 days).\",\"affirmation\":\"I am the best in DSA.\",\"topicsMasterList\":[{\"name\":\"Arrays & Strings\",\"status\":\"pending\"},{\"name\":\"Two Pointers & Sliding Window\",\"status\":\"pending\"},{\"name\":\"Binary Search\",\"status\":\"pending\"},{\"name\":\"Linked Lists & Doubly Linked Lists\",\"status\":\"pending\"},{\"name\":\"Stacks & Queues\",\"status\":\"pending\"},{\"name\":\"Trees & Binary Search Trees\",\"status\":\"pending\"},{\"name\":\"Graphs (BFS, DFS & Topological Sort)\",\"status\":\"pending\"},{\"name\":\"Dynamic Programming (1D & 2D)\",\"status\":\"pending\"},{\"name\":\"Greedy Algorithms & Heaps\",\"status\":\"pending\"},{\"name\":\"Tries & Advanced Data Structures\",\"status\":\"pending\"},{\"name\":\"Java Basics Bitwise oprations\",\"status\":\"in_progress\"}],\"nextDayQueue\":\"Two Pointers & Sliding Window edge cases\"}",
+    "createdAt": "2026-11-03T04:58:36.305Z",
+    "updatedAt": "2026-11-06T03:33:46.931Z",
+    "fields": [
+      {
+        "id": "f_num",
+        "label": "Problems Solved",
+        "type": "number",
+        "target": "2"
+      },
+      {
+        "id": "f_topics",
+        "label": "Topics & Concepts Read",
+        "type": "topics",
+        "target": "Sliding Window, Binary Search"
+      },
+      {
+        "id": "f_notes",
+        "label": "Daily Reflection & Breakthrough",
+        "type": "text",
+        "target": "Key insights from notebook"
+      }
+    ],
+    "lastCheckedDate": "2026-11-06",
+    "dailyLog": "Count: 1 | Topics: Java Basics Bitwies Operations | Count: 2 | Topics: Java Basics Bitwies Operations | Soved 2 Que with the help of solutions and revised the all things",
+    "history": [
+      {
+        "id": "log-1793753254063",
+        "date": "2026-11-04",
+        "note": "Soved 2 Que with the help of solutions and revised the all things",
+        "numberDone": 2,
+        "topics": [
+          "Java Basics Bitwies Operations"
+        ],
+        "fieldValues": {},
+        "completed": true,
+        "updatedAt": "2026-11-04T00:47:34.063Z"
+      },
+      {
+        "id": "log-1793936026930",
+        "date": "2026-11-06",
+        "note": "Count: 2 | Topics: Java Basics Bitwies Operations | Soved 2 Que with the help of solutions and revised the all things",
+        "numberDone": 1,
+        "topics": [
+          "Java Basics Bitwies Operations"
+        ],
+        "fieldValues": {},
+        "completed": true,
+        "updatedAt": "2026-11-06T03:33:46.930Z"
+      }
+    ],
+    "lastEvaluatedDate": null,
+    "why": "To become the best in logical & problem-solving skills to crack high-package roles at top MNCs.",
+    "minimumAction": "Read New / Old topic of DSA everyday (Minimum 10 min habit easier). Scale up to 1-2 problems.",
+    "timerMinutes": 10,
+    "environmentCue": "Dedicated notebook for topics read + next day's queue; phone kept aside; tracked strictly in Portfolio Task Manager.",
+    "weeklyReward": "Calculate weekly progress in every 7 days and eat something tasty based on improvement.",
     "penaltyRule": "Miss Once, Not Twice: If missed 2nd day, DRY WEEK starts immediately (No sweets, no junk food, no parties, no chai for 7 days).",
-    "affirmation": "I am the best at analyzing and improving projects.",
+    "affirmation": "I am the best in DSA.",
     "topicsMasterList": [
       {
-        "name": "Vivek Pawar Portfolio & Admin Suite",
+        "name": "Arrays & Strings",
+        "status": "pending"
+      },
+      {
+        "name": "Two Pointers & Sliding Window",
+        "status": "pending"
+      },
+      {
+        "name": "Binary Search",
+        "status": "pending"
+      },
+      {
+        "name": "Linked Lists & Doubly Linked Lists",
+        "status": "pending"
+      },
+      {
+        "name": "Stacks & Queues",
+        "status": "pending"
+      },
+      {
+        "name": "Trees & Binary Search Trees",
+        "status": "pending"
+      },
+      {
+        "name": "Graphs (BFS, DFS & Topological Sort)",
+        "status": "pending"
+      },
+      {
+        "name": "Dynamic Programming (1D & 2D)",
+        "status": "pending"
+      },
+      {
+        "name": "Greedy Algorithms & Heaps",
+        "status": "pending"
+      },
+      {
+        "name": "Tries & Advanced Data Structures",
+        "status": "pending"
+      },
+      {
+        "name": "Java Basics Bitwise oprations",
         "status": "in_progress"
-      },
-      {
-        "name": "AI Portfolio Engine & Workflow Automation",
-        "status": "pending"
-      },
-      {
-        "name": "Production SaaS MVP Architecture",
-        "status": "pending"
-      },
-      {
-        "name": "Codebase Refactoring & Performance Audits",
-        "status": "pending"
-      },
-      {
-        "name": "API Contract Testing & Security Hardening",
-        "status": "pending"
-      },
-      {
-        "name": "Database Schema Migration & Index Tuning",
-        "status": "pending"
       }
     ],
-    "nextDayQueue": "Refactor API route response handling & error boundaries",
-    "fields": [
-      {
-        "id": "f_num",
-        "label": "Features / Fixes Implemented",
-        "type": "number",
-        "target": "1"
-      },
-      {
-        "id": "f_topics",
-        "label": "Projects Worked On",
-        "type": "topics",
-        "target": "Portfolio, Admin Suite, AI Engine"
-      },
-      {
-        "id": "f_notes",
-        "label": "Project Changelog & Analysis",
-        "type": "text",
-        "target": "Key improvements made today"
-      }
-    ],
-    "weeklyPoints": 0,
-    "totalPoints": 0,
-    "lastCheckedDate": null,
-    "dailyLog": "",
-    "history": [],
-    "dueDate": "30-Day Goal",
-    "createdAt": "2026-11-03T04:58:36.302Z",
-    "updatedAt": "2026-11-03T14:51:23.846Z",
-    "lastEvaluatedDate": null,
-    "missedDaysCount": 0,
+    "nextDayQueue": "Two Pointers & Sliding Window edge cases",
+    "missedDaysCount": 45,
     "isWarning": false,
-    "isDryWeek": false
-  },
-  {
-    "id": "habit-career-communication",
-    "title": "Career Focus: Interview, Presentation & Communication Skill Up",
-    "category": "Streak",
-    "priority": "High",
-    "status": "in_progress",
-    "goalDays": 30,
-    "currentStreak": 0,
-    "bestStreak": 0,
-    "why": "To communicate & present skills in front of anyone to project capability and unshakeable confidence.",
-    "minimumAction": "Watch a video or practice speaking with an AI/peer to simulate scenarios & learn new communication/negotiation frameworks daily (15 min).",
-    "timerMinutes": 15,
-    "environmentCue": "Close everything except mobile/device and communicate clearly with full vocal presence.",
-    "weeklyReward": "Review communication breakthroughs every 7 days and reward yourself.",
-    "penaltyRule": "Miss Once, Not Twice: If missed 2nd day, DRY WEEK starts immediately (No sweets, no junk food, no parties, no chai for 7 days).",
-    "affirmation": "I am the best in negotiation and communication.",
-    "topicsMasterList": [
-      {
-        "name": "Technical System Design Pitch",
-        "status": "in_progress"
-      },
-      {
-        "name": "Behavioral Interview STAR Framework",
-        "status": "pending"
-      },
-      {
-        "name": "Salary Negotiation & Value Framing",
-        "status": "pending"
-      },
-      {
-        "name": "High-Impact Demo & Presentation Delivery",
-        "status": "pending"
-      },
-      {
-        "name": "Confident Vocal Delivery & Executive Presence",
-        "status": "pending"
-      },
-      {
-        "name": "Active Listening & Question Asking Frameworks",
-        "status": "pending"
-      }
-    ],
-    "nextDayQueue": "Practice 2-minute architectural elevator pitch",
-    "fields": [
-      {
-        "id": "f_num",
-        "label": "Mock Scenarios / Sessions Practiced",
-        "type": "number",
-        "target": "1"
-      },
-      {
-        "id": "f_topics",
-        "label": "Frameworks & Scenarios Practiced",
-        "type": "topics",
-        "target": "STAR Framework, Negotiation, Vocal Delivery"
-      },
-      {
-        "id": "f_notes",
-        "label": "Communication Breakthroughs & Feedback",
-        "type": "text",
-        "target": "Observations on vocal tone & pacing"
-      }
-    ],
-    "weeklyPoints": 0,
-    "totalPoints": 0,
-    "lastCheckedDate": null,
-    "dailyLog": "",
-    "history": [],
-    "dueDate": "30-Day Goal",
-    "createdAt": "2026-11-03T04:58:36.302Z",
-    "updatedAt": "2026-11-03T14:51:23.846Z",
-    "lastEvaluatedDate": null,
-    "missedDaysCount": 0,
-    "isWarning": false,
-    "isDryWeek": false
-  },
-  {
-    "id": "habit-exercise-sleep",
-    "title": "EveryDay Exercise & 6–7 Hours of Quality Sleep",
-    "category": "Streak",
-    "priority": "High",
-    "status": "in_progress",
-    "goalDays": 30,
-    "currentStreak": 0,
-    "bestStreak": 0,
-    "why": "To build a strong, muscular, and healthy body for myself and my future family.",
-    "minimumAction": "Push-ups (3 × 10–15), Squats (3 × 15), Plank (3 × 30 sec), Pull-ups (3 × 5), eat healthy, and lock in 6–7 hours of sleep.",
-    "timerMinutes": 30,
-    "environmentCue": "Play fixed workout music and train for 30–60 minutes.",
-    "weeklyReward": "Analyze physique/strength progress every 7 days and buy something healthy.",
-    "penaltyRule": "Miss Once, Not Twice: If missed 2nd day, DRY WEEK (No sweets/junk/chai/parties) + 2X TRAINING WEEK (Double workout sets/volume for 7 days) starts immediately.",
-    "affirmation": "I have the best physique and powerful muscles with an attractive body.",
-    "topicsMasterList": [
-      {
-        "name": "Push-ups Protocol (3 × 10–15 reps)",
-        "status": "in_progress"
-      },
-      {
-        "name": "Squats Protocol (3 × 15 reps)",
-        "status": "in_progress"
-      },
-      {
-        "name": "Plank Core Hold (3 × 30 sec)",
-        "status": "in_progress"
-      },
-      {
-        "name": "Pull-ups Protocol (3 × 5 reps)",
-        "status": "pending"
-      },
-      {
-        "name": "6–7 Hours Sleep & Circadian Routine",
-        "status": "pending"
-      },
-      {
-        "name": "High-Protein Clean Nutrition",
-        "status": "pending"
-      }
-    ],
-    "nextDayQueue": "Morning Calisthenics: Push-ups + Plank + Pull-ups",
-    "fields": [
-      {
-        "id": "f_num",
-        "label": "Workout Sets Completed (Push-ups/Squats/Plank)",
-        "type": "number",
-        "target": "12"
-      },
-      {
-        "id": "f_topics",
-        "label": "Exercises Done & Sleep Hours",
-        "type": "topics",
-        "target": "Push-ups, Squats, Plank, 7h Sleep"
-      },
-      {
-        "id": "f_notes",
-        "label": "Physical State & Energy Reflection",
-        "type": "text",
-        "target": "Energy levels & muscle recovery note"
-      }
-    ],
-    "weeklyPoints": 0,
-    "totalPoints": 0,
-    "lastCheckedDate": null,
-    "dailyLog": "",
-    "history": [],
-    "dueDate": "30-Day Goal",
-    "createdAt": "2026-11-03T04:58:36.302Z",
-    "updatedAt": "2026-11-03T14:51:23.846Z",
-    "lastEvaluatedDate": null,
-    "missedDaysCount": 0,
-    "isWarning": false,
-    "isDryWeek": false
+    "isDryWeek": true
   },
   {
     "id": "task-6",

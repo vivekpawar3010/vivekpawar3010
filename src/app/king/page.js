@@ -51,8 +51,8 @@ export default function KingPage() {
     messages: 0,
     unreadMessages: 0,
     vaultNotes: 0,
-    dbStatus: "Online",
-    latency: "~12ms",
+    dbStatus: "Checking...",
+    latency: "...",
   });
 
   // Sync theme from localStorage on mount & listen to changes
@@ -69,22 +69,28 @@ export default function KingPage() {
       setIsAuthenticated(true);
     }
 
-    // Quick stats fetch
+    // Quick stats fetch + live PostgreSQL health ping
     Promise.allSettled([
-      fetch("/api/king/projects").then((r) => r.json()),
-      fetch("/api/king/tasks").then((r) => r.json()),
-      fetch("/api/king/messages").then((r) => r.json()),
-      fetch("/api/king/vault").then((r) => r.json()),
-    ]).then(([proj, task, msg, vault]) => {
+      fetch("/api/king/projects", { cache: "no-store" }).then((r) => r.json()),
+      fetch("/api/king/tasks", { cache: "no-store" }).then((r) => r.json()),
+      fetch("/api/king/messages", { cache: "no-store" }).then((r) => r.json()),
+      fetch("/api/king/vault", { cache: "no-store" }).then((r) => r.json()),
+      fetch(`/api/king/db-health?t=${Date.now()}`, { cache: "no-store" }).then(async (r) => ({ ok: r.ok, body: await r.json() })),
+    ]).then(([proj, task, msg, vault, health]) => {
       const msgs = msg.status === "fulfilled" && Array.isArray(msg.value?.messages) ? msg.value.messages : [];
+      const healthData = health.status === "fulfilled" ? health.value?.body : null;
+      const dbOk = Boolean(health.status === "fulfilled" && health.value?.ok && healthData?.connected && healthData?.readWriteOk);
+      const dbLatency = healthData?.latencyMs !== null && healthData?.latencyMs !== undefined
+        ? `${healthData.latencyMs}ms`
+        : "N/A";
       setStats({
         projects: proj.status === "fulfilled" && Array.isArray(proj.value?.projects) ? proj.value.projects.length : 6,
         tasks: task.status === "fulfilled" && Array.isArray(task.value?.tasks) ? task.value.tasks.length : 0,
         messages: msgs.length,
         unreadMessages: msgs.filter((m) => !m.read).length,
         vaultNotes: vault.status === "fulfilled" && Array.isArray(vault.value?.notes) ? vault.value.notes.length : 0,
-        dbStatus: "Online",
-        latency: "~14ms",
+        dbStatus: dbOk ? "Online (R/W)" : healthData?.mode === "local-json-fallback" ? "JSON Fallback" : "Disconnected",
+        latency: dbLatency,
       });
     });
   }, [isAuthenticated]);
@@ -439,12 +445,20 @@ export default function KingPage() {
                   width: 7,
                   height: 7,
                   borderRadius: "50%",
-                  background: "#22c55e",
-                  boxShadow: "0 0 6px #22c55e",
+                  background: stats.dbStatus.startsWith("Online")
+                    ? "#22c55e"
+                    : stats.dbStatus === "Checking..."
+                    ? "#38bdf8"
+                    : "#f43f5e",
+                  boxShadow: stats.dbStatus.startsWith("Online")
+                    ? "0 0 6px #22c55e"
+                    : stats.dbStatus === "Checking..."
+                    ? "0 0 6px #38bdf8"
+                    : "0 0 6px #f43f5e",
                   display: "inline-block",
                 }}
               />
-              Prisma PostgreSQL Online &bull; Latency {stats.latency}
+              Prisma PostgreSQL {stats.dbStatus} &bull; Latency {stats.latency}
             </div>
           </div>
         </div>

@@ -5,59 +5,65 @@ import { useState, useEffect } from "react";
 export default function DatabaseInspector() {
   const [latency, setLatency] = useState(null);
   const [testing, setTesting] = useState(false);
-  const [dbStatus, setDbStatus] = useState("Connected");
+  const [dbConnected, setDbConnected] = useState(null);
+  const [dbStatus, setDbStatus] = useState("Checking...");
+  const [dbError, setDbError] = useState("");
   const [sessionInput, setSessionInput] = useState("");
   const [sessionSaved, setSessionSaved] = useState("");
   const [modelCounts, setModelCounts] = useState({
-    profile: 1,
-    projects: 6,
-    skills: 24,
+    profile: 0,
+    projects: 0,
+    skills: 0,
     tasks: 0,
     friends: 0,
     messages: 0,
     vaultNotes: 0,
   });
 
-  useEffect(() => {
-    const saved = localStorage.getItem("king_leetcode_session");
-    if (saved) setSessionInput(saved);
-
-    // Fetch initial model counts
-    Promise.allSettled([
-      fetch("/api/king/projects").then((r) => r.json()),
-      fetch("/api/king/tasks").then((r) => r.json()),
-      fetch("/api/king/messages").then((r) => r.json()),
-      fetch("/api/king/vault").then((r) => r.json()),
-    ]).then(([projRes, taskRes, msgRes, vaultRes]) => {
-      setModelCounts((prev) => ({
-        ...prev,
-        projects: projRes.status === "fulfilled" && projRes.value?.projects?.length ? projRes.value.projects.length : 6,
-        tasks: taskRes.status === "fulfilled" && taskRes.value?.tasks?.length ? taskRes.value.tasks.length : 0,
-        messages: msgRes.status === "fulfilled" && msgRes.value?.messages?.length ? msgRes.value.messages.length : 0,
-        vaultNotes: vaultRes.status === "fulfilled" && vaultRes.value?.notes?.length ? vaultRes.value.notes.length : 0,
-      }));
-    });
-  }, []);
-
-  const handleTestLatency = async () => {
+  const runHealthCheck = async () => {
     setTesting(true);
-    const start = performance.now();
+    setDbError("");
     try {
-      const res = await fetch("/api/king/profile");
-      const elapsed = Math.round(performance.now() - start);
-      if (res.ok) {
-        setLatency(elapsed);
-        setDbStatus("Operational (Optimal)");
+      const res = await fetch(`/api/king/db-health?t=${Date.now()}`, { cache: "no-store" });
+      const data = await res.json();
+      setLatency(data.latencyMs ?? null);
+      if (res.ok && data.connected && data.readWriteOk) {
+        setDbConnected(true);
+        setDbStatus("Connected (Read & Write Verified)");
+        if (data.counts) {
+          setModelCounts({
+            profile: data.counts.profile ?? 0,
+            projects: data.counts.projects ?? 0,
+            skills: data.counts.skills ?? 0,
+            tasks: data.counts.tasks ?? 0,
+            friends: data.counts.friends ?? 0,
+            messages: data.counts.messages ?? 0,
+            vaultNotes: data.counts.vaultNotes ?? 0,
+          });
+        }
       } else {
-        setLatency(elapsed);
-        setDbStatus("Fallback Mode Active");
+        setDbConnected(false);
+        setDbStatus(data.mode === "local-json-fallback" ? "JSON Fallback (No DATABASE_URL)" : "Disconnected / Write Failed");
+        setDbError(data.error || "Unable to reach or write to PostgreSQL database.");
       }
-    } catch {
+    } catch (err) {
+      setDbConnected(false);
       setLatency(null);
-      setDbStatus("Error / Network Offline");
+      setDbStatus("Network / Server Error");
+      setDbError(err.message);
     } finally {
       setTesting(false);
     }
+  };
+
+  useEffect(() => {
+    const saved = localStorage.getItem("king_leetcode_session");
+    if (saved) setSessionInput(saved);
+    runHealthCheck();
+  }, []);
+
+  const handleTestLatency = async () => {
+    await runHealthCheck();
   };
 
   const handleSaveSession = (e) => {
@@ -217,7 +223,15 @@ export default function DatabaseInspector() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-              <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#C8FF45", boxShadow: "0 0 10px #C8FF45" }} />
+              <span
+                style={{
+                  width: 10,
+                  height: 10,
+                  borderRadius: "50%",
+                  background: dbConnected === true ? "#C8FF45" : dbConnected === false ? "#f43f5e" : "#38bdf8",
+                  boxShadow: dbConnected === true ? "0 0 10px #C8FF45" : dbConnected === false ? "0 0 10px #f43f5e" : "0 0 10px #38bdf8",
+                }}
+              />
               <span style={{ fontSize: "1.15rem", fontWeight: 800, color: "#F5F7FA" }}>
                 PostgreSQL via Prisma ORM
               </span>
@@ -225,11 +239,11 @@ export default function DatabaseInspector() {
                 style={{
                   fontSize: "11px",
                   fontWeight: 700,
-                  color: "#C8FF45",
-                  background: "rgba(200, 255, 69, 0.12)",
+                  color: dbConnected === true ? "#C8FF45" : dbConnected === false ? "#fda4af" : "#38bdf8",
+                  background: dbConnected === true ? "rgba(200, 255, 69, 0.12)" : dbConnected === false ? "rgba(244, 63, 94, 0.15)" : "rgba(56, 189, 248, 0.15)",
                   padding: "2px 8px",
                   borderRadius: 6,
-                  border: "1px solid rgba(200, 255, 69, 0.3)",
+                  border: dbConnected === true ? "1px solid rgba(200, 255, 69, 0.3)" : dbConnected === false ? "1px solid rgba(244, 63, 94, 0.35)" : "1px solid rgba(56, 189, 248, 0.3)",
                 }}
               >
                 {dbStatus}
@@ -238,6 +252,11 @@ export default function DatabaseInspector() {
             <p style={{ color: "var(--text-secondary)", fontSize: "0.88rem", margin: 0 }}>
               Dual-Storage Architecture: Remote PostgreSQL pooled database with zero-downtime local JSON caching (<code style={{ color: "var(--accent-lime)" }}>src/data/*.json</code>).
             </p>
+            {dbError && (
+              <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 6, background: "rgba(244, 63, 94, 0.15)", border: "1px solid rgba(244, 63, 94, 0.35)", color: "#fda4af", fontSize: "0.82rem", fontWeight: 600 }}>
+                ⚠️ {dbError}
+              </div>
+            )}
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>

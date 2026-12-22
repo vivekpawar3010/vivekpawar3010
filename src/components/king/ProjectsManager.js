@@ -100,15 +100,18 @@ export default function ProjectsManager() {
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (data.success && data.projects) {
+      if (res.ok && data.success && data.projects) {
         setProjects(data.projects);
         setShowForm(false);
         setEditingId(null);
         setFeedback(editingId ? "Project updated successfully!" : "New project added successfully!");
         setTimeout(() => setFeedback(""), 3500);
+      } else {
+        alert(data.error || "Failed to save project.");
       }
     } catch (err) {
       console.error("Error saving project", err);
+      alert("Network error saving project.");
     }
   };
 
@@ -122,10 +125,12 @@ export default function ProjectsManager() {
         body: JSON.stringify({ action: "delete", id }),
       });
       const data = await res.json();
-      if (data.success && data.projects) {
+      if (res.ok && data.success && data.projects) {
         setProjects(data.projects);
         setFeedback(`Deleted "${name}"`);
         setTimeout(() => setFeedback(""), 3000);
+      } else {
+        alert(data.error || "Failed to delete project.");
       }
     } catch (err) {
       console.error("Error deleting project", err);

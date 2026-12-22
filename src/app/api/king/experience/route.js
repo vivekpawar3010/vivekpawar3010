@@ -20,7 +20,9 @@ function writeExperienceFile(data) {
   try {
     fs.writeFileSync(EXPERIENCE_FILE, JSON.stringify(data, null, 2), "utf-8");
   } catch (err) {
-    console.error("Error writing experience.json:", err);
+    if (!process.env.DATABASE_URL) {
+      console.error("Error writing experience.json:", err);
+    }
   }
 }
 
@@ -37,27 +39,38 @@ async function getExperienceData() {
           if (item.type === "internship") {
             let parsedHighlights = [];
             try {
-              parsedHighlights = item.highlights ? (item.highlights.startsWith("[") ? JSON.parse(item.highlights) : [item.highlights]) : [];
+              parsedHighlights = item.highlights
+                ? item.highlights.startsWith("[")
+                  ? JSON.parse(item.highlights)
+                  : [item.highlights]
+                : [];
             } catch {
               parsedHighlights = item.highlights ? [item.highlights] : [];
             }
+            const techArr = item.tech ? item.tech.split(",").map((t) => t.trim()).filter(Boolean) : [];
             internships.push({
               id: item.id,
               role: item.role || "",
               company: item.company || "",
               period: item.period || "",
-              location: item.location || "",
+              location: item.location || "Remote / Hybrid",
+              type: item.category || "Internship",
               description: item.description || "",
               highlights: parsedHighlights,
-              tech: item.tech ? item.tech.split(",").map((t) => t.trim()).filter(Boolean) : [],
+              contributions: parsedHighlights,
+              tech: techArr,
+              skills: techArr,
               icon: item.icon || "Briefcase",
               certificateUrl: item.certificateUrl || "",
+              verified: true,
             });
           } else if (item.type === "achievement") {
             achievements.push({
               id: item.id,
               title: item.title || "",
               subtitle: item.subtitle || "",
+              issuer: item.subtitle || "",
+              date: item.period || "",
               description: item.description || "",
               category: item.category || "Milestone",
               badge: item.badge || "Verified",
@@ -87,32 +100,46 @@ export async function POST(req) {
     const data = await getExperienceData();
     const { action } = body;
 
-    if (action === "save_internship") {
+    if (
+      action === "save_internship" ||
+      action === "add_internship" ||
+      action === "update_internship"
+    ) {
       const item = body.internship;
       if (!item || !item.company || !item.role) {
         return NextResponse.json({ error: "Company and role are required." }, { status: 400 });
       }
 
-      const id = item.id || `internship-${Date.now()}`;
+      const id = body.id || item.id || `internship-${Date.now()}`;
+      const rawHighlights = item.highlights ?? item.contributions ?? [];
+      const highlightsArr = Array.isArray(rawHighlights)
+        ? rawHighlights
+        : typeof rawHighlights === "string"
+        ? rawHighlights.split("\n").map((s) => s.trim()).filter(Boolean)
+        : [];
+
+      const rawTech = item.tech ?? item.skills ?? [];
+      const techArr = Array.isArray(rawTech)
+        ? rawTech
+        : typeof rawTech === "string"
+        ? rawTech.split(",").map((t) => t.trim()).filter(Boolean)
+        : [];
+
       const entry = {
         id,
         role: item.role,
         company: item.company,
         period: item.period || "2025 – 2026",
         location: item.location || "Remote / Hybrid",
+        type: item.type || "Internship",
         description: item.description || "",
-        highlights: Array.isArray(item.highlights)
-          ? item.highlights
-          : typeof item.highlights === "string"
-          ? item.highlights.split("\n").filter(Boolean)
-          : [],
-        tech: Array.isArray(item.tech)
-          ? item.tech
-          : typeof item.tech === "string"
-          ? item.tech.split(",").map((t) => t.trim()).filter(Boolean)
-          : [],
+        highlights: highlightsArr,
+        contributions: highlightsArr,
+        tech: techArr,
+        skills: techArr,
         icon: item.icon || "Briefcase",
         certificateUrl: item.certificateUrl || "",
+        verified: item.verified !== undefined ? Boolean(item.verified) : true,
       };
 
       const existingIndex = data.internships.findIndex((i) => i.id === id);
@@ -122,7 +149,6 @@ export async function POST(req) {
         data.internships.unshift(entry);
       }
 
-      // Sync to PostgreSQL
       if (prisma) {
         try {
           await prisma.experienceItem.upsert({
@@ -134,6 +160,7 @@ export async function POST(req) {
               company: entry.company,
               period: entry.period,
               location: entry.location,
+              category: entry.type,
               description: entry.description,
               highlights: JSON.stringify(entry.highlights),
               tech: entry.tech.join(", "),
@@ -146,6 +173,7 @@ export async function POST(req) {
               company: entry.company,
               period: entry.period,
               location: entry.location,
+              category: entry.type,
               description: entry.description,
               highlights: JSON.stringify(entry.highlights),
               tech: entry.tech.join(", "),
@@ -154,12 +182,20 @@ export async function POST(req) {
             },
           });
         } catch (e) {
-          console.warn("Prisma save_internship fallback:", e.message);
+          console.error("Prisma save_internship error:", e.message);
+          if (process.env.DATABASE_URL) {
+            return NextResponse.json({ error: `Database save failed: ${e.message}` }, { status: 500 });
+          }
         }
       }
 
       writeExperienceFile(data);
-      return NextResponse.json({ success: true, experience: data });
+      return NextResponse.json({
+        success: true,
+        internships: data.internships,
+        achievements: data.achievements,
+        experience: data,
+      });
     }
 
     if (action === "delete_internship") {
@@ -168,27 +204,42 @@ export async function POST(req) {
 
       if (prisma) {
         try {
-          await prisma.experienceItem.delete({ where: { id } }).catch(() => {});
+          await prisma.experienceItem.deleteMany({ where: { id } });
         } catch (e) {
-          console.warn("Prisma delete_internship fallback:", e.message);
+          console.error("Prisma delete_internship error:", e.message);
+          if (process.env.DATABASE_URL) {
+            return NextResponse.json({ error: `Database delete failed: ${e.message}` }, { status: 500 });
+          }
         }
       }
 
       writeExperienceFile(data);
-      return NextResponse.json({ success: true, experience: data });
+      return NextResponse.json({
+        success: true,
+        internships: data.internships,
+        achievements: data.achievements,
+        experience: data,
+      });
     }
 
-    if (action === "save_achievement") {
+    if (
+      action === "save_achievement" ||
+      action === "add_achievement" ||
+      action === "update_achievement"
+    ) {
       const item = body.achievement;
       if (!item || !item.title) {
         return NextResponse.json({ error: "Title is required." }, { status: 400 });
       }
 
-      const id = item.id || `achievement-${Date.now()}`;
+      const id = body.id || item.id || `achievement-${Date.now()}`;
+      const subtitleVal = item.subtitle || item.issuer || "";
       const entry = {
         id,
         title: item.title,
-        subtitle: item.subtitle || "",
+        subtitle: subtitleVal,
+        issuer: subtitleVal,
+        date: item.date || "",
         description: item.description || "",
         category: item.category || "Milestone",
         badge: item.badge || "Verified",
@@ -204,7 +255,6 @@ export async function POST(req) {
         data.achievements.unshift(entry);
       }
 
-      // Sync to PostgreSQL
       if (prisma) {
         try {
           await prisma.experienceItem.upsert({
@@ -214,6 +264,7 @@ export async function POST(req) {
               type: "achievement",
               title: entry.title,
               subtitle: entry.subtitle,
+              period: entry.date,
               description: entry.description,
               category: entry.category,
               badge: entry.badge,
@@ -225,6 +276,7 @@ export async function POST(req) {
             update: {
               title: entry.title,
               subtitle: entry.subtitle,
+              period: entry.date,
               description: entry.description,
               category: entry.category,
               badge: entry.badge,
@@ -234,12 +286,20 @@ export async function POST(req) {
             },
           });
         } catch (e) {
-          console.warn("Prisma save_achievement fallback:", e.message);
+          console.error("Prisma save_achievement error:", e.message);
+          if (process.env.DATABASE_URL) {
+            return NextResponse.json({ error: `Database save failed: ${e.message}` }, { status: 500 });
+          }
         }
       }
 
       writeExperienceFile(data);
-      return NextResponse.json({ success: true, experience: data });
+      return NextResponse.json({
+        success: true,
+        internships: data.internships,
+        achievements: data.achievements,
+        experience: data,
+      });
     }
 
     if (action === "delete_achievement") {
@@ -248,19 +308,27 @@ export async function POST(req) {
 
       if (prisma) {
         try {
-          await prisma.experienceItem.delete({ where: { id } }).catch(() => {});
+          await prisma.experienceItem.deleteMany({ where: { id } });
         } catch (e) {
-          console.warn("Prisma delete_achievement fallback:", e.message);
+          console.error("Prisma delete_achievement error:", e.message);
+          if (process.env.DATABASE_URL) {
+            return NextResponse.json({ error: `Database delete failed: ${e.message}` }, { status: 500 });
+          }
         }
       }
 
       writeExperienceFile(data);
-      return NextResponse.json({ success: true, experience: data });
+      return NextResponse.json({
+        success: true,
+        internships: data.internships,
+        achievements: data.achievements,
+        experience: data,
+      });
     }
 
     return NextResponse.json({ error: "Invalid action." }, { status: 400 });
   } catch (err) {
     console.error("Experience API error:", err);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json({ error: err.message || "Internal server error" }, { status: 500 });
   }
 }

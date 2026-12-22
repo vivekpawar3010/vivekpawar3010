@@ -42,14 +42,19 @@ async function writeCategories(categories) {
         update: { value: JSON.stringify(categories) },
       });
     } catch (e) {
-      console.warn("Prisma writeCategories fallback:", e.message);
+      console.error("Prisma writeCategories error:", e.message);
+      if (process.env.DATABASE_URL) {
+        throw new Error(`Database save failed (project categories): ${e.message}`);
+      }
     }
   }
 
   try {
     fs.writeFileSync(CATEGORIES_FILE, JSON.stringify(categories, null, 2), "utf-8");
   } catch (err) {
-    console.error("Error writing project categories:", err);
+    if (!process.env.DATABASE_URL) {
+      console.error("Error writing project categories:", err);
+    }
   }
 }
 

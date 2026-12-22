@@ -33,7 +33,17 @@ function writeFile(filePath, data) {
   try {
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
   } catch (err) {
-    console.error(`Error writing ${filePath}:`, err);
+    // Vercel serverless filesystem is read-only; ignore local cache write error if DB is active
+    if (!process.env.DATABASE_URL) {
+      console.error(`Error writing ${filePath}:`, err);
+    }
+  }
+}
+
+function handlePrismaWriteError(err, operation) {
+  console.error(`[Prisma] ${operation} failed:`, err.message);
+  if (process.env.DATABASE_URL) {
+    throw new Error(`Database save failed (${operation}): ${err.message}`);
   }
 }
 
@@ -195,7 +205,7 @@ export async function updateProfile(data) {
         },
       });
     } catch (e) {
-      console.warn('Prisma updateProfile fallback:', e.message);
+      handlePrismaWriteError(e, 'updateProfile');
     }
   }
 
@@ -313,7 +323,7 @@ export async function addProject(projectData) {
         },
       });
     } catch (e) {
-      console.warn('Prisma addProject fallback:', e.message);
+      handlePrismaWriteError(e, 'addProject');
     }
   }
 
@@ -334,29 +344,49 @@ export async function updateProject(id, projectData) {
 
   if (prisma) {
     try {
-      await prisma.project.update({
-        where: { id },
-        data: {
-          name: projectData.name,
-          subtitle: projectData.subtitle,
-          description: projectData.description,
-          category: projectData.category,
-          tags: tagsStr,
-          icon: projectData.icon || 'Globe',
-          link: projectData.link || projectData.liveUrl || '',
-          liveUrl: projectData.liveUrl || projectData.link || '',
-          github: projectData.github || projectData.githubUrl || '',
-          githubUrl: projectData.githubUrl || projectData.github || '',
-          featured: Boolean(projectData.featured),
-          order: Number(projectData.order) || 0,
-          problem: projectData.problem || '',
-          solution: projectData.solution || '',
-          keyFeatures: keyFeaturesStr,
-          architecture: projectData.architecture || '',
+      const existing = await prisma.project.findFirst({
+        where: {
+          OR: [
+            { id: id || '' },
+            { name: { equals: id || projectData.name || '', mode: 'insensitive' } },
+          ],
         },
       });
+
+      const payloadData = {
+        name: projectData.name,
+        subtitle: projectData.subtitle || '',
+        description: projectData.description || '',
+        category: projectData.category || 'Full Stack',
+        tags: tagsStr,
+        icon: projectData.icon || 'Globe',
+        link: projectData.link || projectData.liveUrl || '',
+        liveUrl: projectData.liveUrl || projectData.link || '',
+        github: projectData.github || projectData.githubUrl || '',
+        githubUrl: projectData.githubUrl || projectData.github || '',
+        featured: Boolean(projectData.featured),
+        order: Number(projectData.order) || 0,
+        problem: projectData.problem || '',
+        solution: projectData.solution || '',
+        keyFeatures: keyFeaturesStr,
+        architecture: projectData.architecture || '',
+      };
+
+      if (existing) {
+        await prisma.project.update({
+          where: { id: existing.id },
+          data: payloadData,
+        });
+      } else {
+        await prisma.project.create({
+          data: {
+            id: id || `proj-${Date.now()}`,
+            ...payloadData,
+          },
+        });
+      }
     } catch (e) {
-      console.warn('Prisma updateProject fallback:', e.message);
+      handlePrismaWriteError(e, 'updateProject');
     }
   }
 
@@ -378,9 +408,16 @@ export async function updateProject(id, projectData) {
 export async function deleteProject(id) {
   if (prisma) {
     try {
-      await prisma.project.delete({ where: { id } }).catch(() => {});
+      await prisma.project.deleteMany({
+        where: {
+          OR: [
+            { id },
+            { name: { equals: id, mode: 'insensitive' } },
+          ],
+        },
+      });
     } catch (e) {
-      console.warn('Prisma deleteProject fallback:', e.message);
+      handlePrismaWriteError(e, 'deleteProject');
     }
   }
 
@@ -394,12 +431,31 @@ export async function deleteProject(id) {
 export async function getSkills() {
   if (prisma) {
     try {
-      const dbSkills = await prisma.skill.findMany({
-        orderBy: { createdAt: 'asc' },
-      });
-      if (dbSkills && dbSkills.length > 0) {
+      const [dbSkills, catRecord] = await Promise.all([
+        prisma.skill.findMany({ orderBy: { createdAt: 'asc' } }),
+        prisma.systemData.findUnique({ where: { key: 'skill_categories' } }),
+      ]);
+
+      let extraCats = [];
+      if (catRecord?.value) {
+        try {
+          const parsed = JSON.parse(catRecord.value);
+          if (Array.isArray(parsed)) extraCats = parsed;
+        } catch {}
+      }
+
+      if ((dbSkills && dbSkills.length > 0) || extraCats.length > 0) {
         const groups = {};
-        dbSkills.forEach((s) => {
+        extraCats.forEach((c) => {
+          if (c?.category) {
+            groups[c.category] = {
+              category: c.category,
+              icon: c.icon || 'Code2',
+              items: [],
+            };
+          }
+        });
+        (dbSkills || []).forEach((s) => {
           if (!groups[s.category]) {
             groups[s.category] = {
               category: s.category,
@@ -425,39 +481,13 @@ export async function getSkills() {
 }
 
 export async function addSkill(categoryName, skillItem) {
-  const current = await getSkills();
-  let found = false;
-  const updated = current.map((cat) => {
-    if (cat.category.toLowerCase() === categoryName.toLowerCase()) {
-      found = true;
-      const existingIdx = cat.items.findIndex(
-        (i) => i.name.toLowerCase() === skillItem.name.toLowerCase()
-      );
-      if (existingIdx >= 0) {
-        cat.items[existingIdx] = { ...cat.items[existingIdx], ...skillItem };
-      } else {
-        cat.items.push(skillItem);
-      }
-      return { ...cat, items: [...cat.items] };
-    }
-    return cat;
-  });
-
-  if (!found) {
-    updated.push({
-      category: categoryName,
-      icon: skillItem.categoryIcon || 'Code2',
-      items: [skillItem],
-    });
-  }
-
-  // Sync to PostgreSQL
+  // Sync to PostgreSQL first
   if (prisma) {
     try {
       const existing = await prisma.skill.findFirst({
         where: {
-          category: categoryName,
-          name: skillItem.name,
+          category: { equals: categoryName, mode: 'insensitive' },
+          name: { equals: skillItem.name, mode: 'insensitive' },
         },
       });
 
@@ -465,10 +495,11 @@ export async function addSkill(categoryName, skillItem) {
         await prisma.skill.update({
           where: { id: existing.id },
           data: {
+            name: skillItem.name,
             level: skillItem.level || 'Intermediate',
             badge: skillItem.badge || null,
             percentage: Number(skillItem.percentage) || 85,
-            categoryIcon: skillItem.categoryIcon || 'Code2',
+            categoryIcon: skillItem.categoryIcon || existing.categoryIcon || 'Code2',
           },
         });
       } else {
@@ -484,15 +515,29 @@ export async function addSkill(categoryName, skillItem) {
         });
       }
     } catch (e) {
-      console.warn('Prisma addSkill fallback:', e.message);
+      handlePrismaWriteError(e, 'addSkill');
     }
   }
 
-  writeFile(SKILLS_FILE, updated);
-  return updated;
+  const current = await getSkills();
+  writeFile(SKILLS_FILE, current);
+  return current;
 }
 
 export async function deleteSkill(categoryName, skillName) {
+  if (prisma) {
+    try {
+      await prisma.skill.deleteMany({
+        where: {
+          category: { equals: categoryName, mode: 'insensitive' },
+          name: { equals: skillName, mode: 'insensitive' },
+        },
+      });
+    } catch (e) {
+      handlePrismaWriteError(e, 'deleteSkill');
+    }
+  }
+
   const current = await getSkills();
   const updated = current.map((cat) => {
     if (cat.category.toLowerCase() === categoryName.toLowerCase()) {
@@ -504,47 +549,62 @@ export async function deleteSkill(categoryName, skillName) {
     return cat;
   });
 
-  if (prisma) {
-    try {
-      await prisma.skill.deleteMany({
-        where: {
-          category: categoryName,
-          name: skillName,
-        },
-      });
-    } catch (e) {
-      console.warn('Prisma deleteSkill fallback:', e.message);
-    }
-  }
-
   writeFile(SKILLS_FILE, updated);
   return updated;
 }
 
 export async function addSkillCategory(categoryName, icon = 'Code2') {
+  const trimmed = categoryName?.trim();
+  if (!trimmed) throw new Error('Category name is required');
+
   const current = await getSkills();
-  const exists = current.some((c) => c.category.toLowerCase() === categoryName.toLowerCase());
+  const exists = current.some((c) => c.category.toLowerCase() === trimmed.toLowerCase());
   if (!exists) {
-    current.push({ category: categoryName, icon, items: [] });
+    current.push({ category: trimmed, icon, items: [] });
+
+    if (prisma) {
+      try {
+        const metaCats = current.map((c) => ({ category: c.category, icon: c.icon || 'Code2' }));
+        await prisma.systemData.upsert({
+          where: { key: 'skill_categories' },
+          create: { key: 'skill_categories', value: JSON.stringify(metaCats) },
+          update: { value: JSON.stringify(metaCats) },
+        });
+      } catch (e) {
+        handlePrismaWriteError(e, 'addSkillCategory');
+      }
+    }
+
     writeFile(SKILLS_FILE, current);
   }
   return current;
 }
 
 export async function deleteSkillCategory(categoryName) {
-  const current = await getSkills();
-  const updated = current.filter((c) => c.category.toLowerCase() !== categoryName.toLowerCase());
-
   if (prisma) {
     try {
       await prisma.skill.deleteMany({
-        where: { category: categoryName },
+        where: { category: { equals: categoryName, mode: 'insensitive' } },
       });
+      const rec = await prisma.systemData.findUnique({ where: { key: 'skill_categories' } });
+      if (rec?.value) {
+        const parsed = JSON.parse(rec.value);
+        if (Array.isArray(parsed)) {
+          const filtered = parsed.filter((c) => c.category?.toLowerCase() !== categoryName.toLowerCase());
+          await prisma.systemData.upsert({
+            where: { key: 'skill_categories' },
+            create: { key: 'skill_categories', value: JSON.stringify(filtered) },
+            update: { value: JSON.stringify(filtered) },
+          });
+        }
+      }
     } catch (e) {
-      console.warn('Prisma deleteSkillCategory fallback:', e.message);
+      handlePrismaWriteError(e, 'deleteSkillCategory');
     }
   }
 
+  const current = await getSkills();
+  const updated = current.filter((c) => c.category.toLowerCase() !== categoryName.toLowerCase());
   writeFile(SKILLS_FILE, updated);
   return updated;
 }
@@ -833,7 +893,7 @@ export async function getTasks() {
   const streakTasks = tasks.filter((t) => t.category === 'Streak');
   if (streakTasks.length < 5) {
     try {
-      tasks = await seedCoreHabits();
+      tasks = await seedCoreHabits(tasks);
     } catch (err) {
       console.warn('Auto-seed core habits fallback:', err.message);
     }
@@ -908,7 +968,7 @@ export async function addTask(taskData) {
         },
       });
     } catch (e) {
-      console.warn('Prisma addTask fallback:', e.message);
+      handlePrismaWriteError(e, 'addTask');
     }
   }
 
@@ -919,16 +979,25 @@ export async function addTask(taskData) {
 
 export async function updateTaskStatus(id, status) {
   const current = await getTasks();
+  const target = current.find((t) => t.id === id);
   const updated = current.map((t) => (t.id === id ? { ...t, status } : t));
 
-  if (prisma) {
+  if (prisma && target) {
     try {
-      await prisma.task.update({
+      await prisma.task.upsert({
         where: { id },
-        data: { status },
+        create: {
+          id: target.id,
+          title: target.title,
+          category: target.category || 'General',
+          priority: target.priority || 'Medium',
+          status,
+          dueDate: target.dueDate || 'Soon',
+        },
+        update: { status },
       });
     } catch (e) {
-      console.warn('Prisma updateTaskStatus fallback:', e.message);
+      handlePrismaWriteError(e, 'updateTaskStatus');
     }
   }
 
@@ -1075,20 +1144,132 @@ export async function checkInStreak(
         topicsMasterList: updatedTask.topicsMasterList,
         nextDayQueue: updatedTask.nextDayQueue,
       };
-      await prisma.task.update({
+      await prisma.task.upsert({
         where: { id },
-        data: {
+        create: {
+          id: updatedTask.id,
+          title: updatedTask.title,
+          category: updatedTask.category || 'Streak',
+          priority: updatedTask.priority || 'High',
+          status: updatedTask.status,
+          dueDate: `${updatedTask.goalDays}-Day Goal`,
+          goalDays: updatedTask.goalDays,
+          currentStreak: updatedTask.currentStreak,
+          bestStreak: updatedTask.bestStreak,
+          lastChecked: updatedTask.lastCheckedDate,
+          weeklyPoints: updatedTask.weeklyPoints,
+          totalPoints: updatedTask.totalPoints || 0,
+          extraData: JSON.stringify(streakExtra),
+        },
+        update: {
           status: updatedTask.status,
           currentStreak: updatedTask.currentStreak,
           bestStreak: updatedTask.bestStreak,
           lastChecked: updatedTask.lastCheckedDate,
           weeklyPoints: updatedTask.weeklyPoints,
+          dueDate: `${updatedTask.goalDays}-Day Goal`,
           extraData: JSON.stringify(streakExtra),
-          dueDate: JSON.stringify(streakExtra),
         },
       });
     } catch (e) {
-      console.warn('Prisma checkInStreak fallback:', e.message);
+      handlePrismaWriteError(e, 'checkInStreak');
+    }
+  }
+
+  writeFile(TASKS_FILE, updatedList);
+  return updatedList;
+}
+
+export async function updateTask(id, taskData = {}) {
+  const current = await getTasks();
+  const taskIndex = current.findIndex((t) => t.id === id);
+  if (taskIndex === -1) throw new Error('Task not found');
+
+  const task = current[taskIndex];
+  const isStreak = (taskData.category || task.category) === 'Streak';
+  const nextGoalDays =
+    taskData.goalDays !== undefined ? Math.max(1, Number(taskData.goalDays) || 30) : task.goalDays;
+  const nextTimerMinutes =
+    taskData.timerMinutes !== undefined ? Math.max(1, Number(taskData.timerMinutes) || 10) : task.timerMinutes;
+
+  const updatedTask = {
+    ...task,
+    title: taskData.title !== undefined ? String(taskData.title).trim() || task.title : task.title,
+    category: taskData.category !== undefined ? taskData.category : task.category,
+    priority: taskData.priority !== undefined ? taskData.priority : task.priority,
+    status: taskData.status !== undefined ? taskData.status : task.status,
+    dueDate:
+      taskData.dueDate !== undefined
+        ? taskData.dueDate
+        : isStreak
+        ? `${nextGoalDays}-Day Goal`
+        : task.dueDate,
+    goalDays: nextGoalDays,
+    timerMinutes: nextTimerMinutes,
+    why: taskData.why !== undefined ? taskData.why : task.why,
+    minimumAction: taskData.minimumAction !== undefined ? taskData.minimumAction : task.minimumAction,
+    environmentCue: taskData.environmentCue !== undefined ? taskData.environmentCue : task.environmentCue,
+    weeklyReward: taskData.weeklyReward !== undefined ? taskData.weeklyReward : task.weeklyReward,
+    penaltyRule: taskData.penaltyRule !== undefined ? taskData.penaltyRule : task.penaltyRule,
+    affirmation: taskData.affirmation !== undefined ? taskData.affirmation : task.affirmation,
+    nextDayQueue: taskData.nextDayQueue !== undefined ? taskData.nextDayQueue : task.nextDayQueue,
+  };
+
+  const updatedList = [...current];
+  updatedList[taskIndex] = updatedTask;
+
+  if (prisma) {
+    try {
+      const streakExtra = {
+        fields: updatedTask.fields,
+        goalDays: updatedTask.goalDays,
+        currentStreak: updatedTask.currentStreak,
+        bestStreak: updatedTask.bestStreak,
+        lastCheckedDate: updatedTask.lastCheckedDate,
+        dailyLog: updatedTask.dailyLog,
+        history: updatedTask.history,
+        weeklyPoints: updatedTask.weeklyPoints,
+        totalPoints: updatedTask.totalPoints,
+        why: updatedTask.why,
+        minimumAction: updatedTask.minimumAction,
+        timerMinutes: updatedTask.timerMinutes,
+        environmentCue: updatedTask.environmentCue,
+        weeklyReward: updatedTask.weeklyReward,
+        penaltyRule: updatedTask.penaltyRule,
+        affirmation: updatedTask.affirmation,
+        topicsMasterList: updatedTask.topicsMasterList,
+        nextDayQueue: updatedTask.nextDayQueue,
+      };
+
+      await prisma.task.upsert({
+        where: { id },
+        create: {
+          id: updatedTask.id,
+          title: updatedTask.title,
+          category: updatedTask.category || 'General',
+          priority: updatedTask.priority || 'Medium',
+          status: updatedTask.status || 'todo',
+          dueDate: updatedTask.dueDate || 'Soon',
+          goalDays: updatedTask.goalDays || 0,
+          currentStreak: updatedTask.currentStreak || 0,
+          bestStreak: updatedTask.bestStreak || 0,
+          lastChecked: updatedTask.lastCheckedDate,
+          weeklyPoints: updatedTask.weeklyPoints || 0,
+          totalPoints: updatedTask.totalPoints || 0,
+          extraData: JSON.stringify(streakExtra),
+        },
+        update: {
+          title: updatedTask.title,
+          category: updatedTask.category,
+          priority: updatedTask.priority,
+          status: updatedTask.status,
+          dueDate: updatedTask.dueDate,
+          goalDays: updatedTask.goalDays || 0,
+          extraData: JSON.stringify(streakExtra),
+        },
+      });
+    } catch (e) {
+      handlePrismaWriteError(e, 'updateTask');
     }
   }
 
@@ -1137,16 +1318,31 @@ export async function updateHabitMeta(id, meta = {}) {
         nextDayQueue: updatedTask.nextDayQueue,
       };
 
-      await prisma.task.update({
+      await prisma.task.upsert({
         where: { id },
-        data: {
+        create: {
+          id: updatedTask.id,
+          title: updatedTask.title,
+          category: updatedTask.category || 'Streak',
+          priority: updatedTask.priority || 'High',
+          status: updatedTask.status || 'in_progress',
+          dueDate: `${updatedTask.goalDays}-Day Goal`,
+          goalDays: updatedTask.goalDays,
+          currentStreak: updatedTask.currentStreak || 0,
+          bestStreak: updatedTask.bestStreak || 0,
+          lastChecked: updatedTask.lastCheckedDate,
+          weeklyPoints: updatedTask.weeklyPoints || 0,
+          totalPoints: updatedTask.totalPoints || 0,
+          extraData: JSON.stringify(streakExtra),
+        },
+        update: {
           extraData: JSON.stringify(streakExtra),
           dueDate: `${updatedTask.goalDays}-Day Goal`,
           goalDays: updatedTask.goalDays,
         },
       });
     } catch (e) {
-      console.warn('Prisma updateHabitMeta fallback:', e.message);
+      handlePrismaWriteError(e, 'updateHabitMeta');
     }
   }
 
@@ -1154,8 +1350,20 @@ export async function updateHabitMeta(id, meta = {}) {
   return updatedList;
 }
 
-export async function seedCoreHabits() {
-  const current = await getTasks();
+export async function seedCoreHabits(existingTasksInput = null) {
+  let current = Array.isArray(existingTasksInput) ? existingTasksInput : null;
+  if (!current) {
+    if (prisma) {
+      try {
+        current = await prisma.task.findMany({ orderBy: { createdAt: 'desc' } });
+      } catch {
+        current = readFile(TASKS_FILE, defaultTasks);
+      }
+    } else {
+      current = readFile(TASKS_FILE, defaultTasks);
+    }
+  }
+  current = (current || []).map(normalizeTask);
   const nonStreakTasks = current.filter((t) => t.category !== 'Streak');
 
   const seededTasks = CORE_ATOMIC_HABITS.map((habit) => {
@@ -1289,7 +1497,7 @@ export async function updateStreakGoal(id, newGoalDays) {
         });
       }
     } catch (e) {
-      console.warn('Prisma updateStreakGoal fallback:', e.message);
+      handlePrismaWriteError(e, 'updateStreakGoal');
     }
   }
 
@@ -1619,9 +1827,9 @@ Respond ONLY with valid JSON.`;
 export async function deleteTask(id) {
   if (prisma) {
     try {
-      await prisma.task.delete({ where: { id } }).catch(() => {});
+      await prisma.task.deleteMany({ where: { id } });
     } catch (e) {
-      console.warn('Prisma deleteTask fallback:', e.message);
+      handlePrismaWriteError(e, 'deleteTask');
     }
   }
 
@@ -1658,7 +1866,7 @@ export async function addMessage(msg) {
       });
       return created;
     } catch (e) {
-      console.warn('Prisma addMessage fallback:', e.message);
+      handlePrismaWriteError(e, 'addMessage');
     }
   }
 
@@ -1684,7 +1892,7 @@ export async function markMessageRead(id) {
       });
       return await getMessages();
     } catch (e) {
-      console.warn('Prisma markMessageRead fallback:', e.message);
+      handlePrismaWriteError(e, 'markMessageRead');
     }
   }
 
@@ -1697,10 +1905,10 @@ export async function markMessageRead(id) {
 export async function deleteMessage(id) {
   if (prisma) {
     try {
-      await prisma.contactMessage.delete({ where: { id } }).catch(() => {});
+      await prisma.contactMessage.deleteMany({ where: { id } });
       return await getMessages();
     } catch (e) {
-      console.warn('Prisma deleteMessage fallback:', e.message);
+      handlePrismaWriteError(e, 'deleteMessage');
     }
   }
 
@@ -1751,7 +1959,7 @@ export async function saveVaultNote(noteData) {
     const newNote = {
       id: noteData.id || `note-${Date.now()}`,
       title: noteData.title?.trim() || 'Untitled Note',
-      category: noteData.category || 'General',
+      category: noteData.category !== undefined ? noteData.category : '',
       content: noteData.content || '',
       pinned: Boolean(noteData.pinned),
       color: noteData.color || 'cyan',
@@ -1774,7 +1982,7 @@ export async function saveVaultNote(noteData) {
         update: { content: JSON.stringify(updatedList, null, 2) },
       });
     } catch (e) {
-      console.warn('Prisma saveVaultNote error:', e.message);
+      handlePrismaWriteError(e, 'saveVaultNote');
     }
   }
 
@@ -1794,7 +2002,7 @@ export async function deleteVaultNote(id) {
         update: { content: JSON.stringify(updatedList, null, 2) },
       });
     } catch (e) {
-      console.warn('Prisma deleteVaultNote error:', e.message);
+      handlePrismaWriteError(e, 'deleteVaultNote');
     }
   }
 
@@ -1821,7 +2029,7 @@ export async function togglePinVaultNote(id) {
         update: { content: JSON.stringify(updatedList, null, 2) },
       });
     } catch (e) {
-      console.warn('Prisma togglePinVaultNote error:', e.message);
+      handlePrismaWriteError(e, 'togglePinVaultNote');
     }
   }
 
@@ -1913,7 +2121,7 @@ export async function createVaultFolder(folderName, color = 'cyan', description 
         },
       });
     } catch (e) {
-      console.warn('Prisma createVaultFolder fallback:', e.message);
+      handlePrismaWriteError(e, 'createVaultFolder');
     }
   }
 
@@ -1929,7 +2137,7 @@ export async function moveVaultNoteFolder(noteId, targetFolder) {
 
   current[noteIdx] = {
     ...current[noteIdx],
-    category: targetFolder.trim(),
+    category: (targetFolder || '').trim(),
     updatedAt: new Date().toISOString(),
   };
 
@@ -1945,7 +2153,7 @@ export async function renameVaultFolder(oldFolder, newFolder) {
   if (prisma) {
     try {
       const existing = await prisma.vaultFolderItem.findFirst({
-        where: { name: oldTrimmed },
+        where: { name: { equals: oldTrimmed, mode: 'insensitive' } },
       });
       if (existing) {
         await prisma.vaultFolderItem.update({
@@ -1954,7 +2162,7 @@ export async function renameVaultFolder(oldFolder, newFolder) {
         });
       }
     } catch (e) {
-      console.warn('Prisma renameVaultFolder fallback:', e.message);
+      handlePrismaWriteError(e, 'renameVaultFolder');
     }
   }
 
@@ -1979,7 +2187,7 @@ export async function renameVaultFolder(oldFolder, newFolder) {
         update: { content: JSON.stringify(updatedNotes, null, 2) },
       });
     } catch (e) {
-      console.warn('Prisma renameVaultFolder notes fallback:', e.message);
+      handlePrismaWriteError(e, 'renameVaultFolder notes');
     }
   }
 
@@ -1994,10 +2202,10 @@ export async function deleteVaultFolder(folderName, moveToFolder = '') {
   if (prisma) {
     try {
       await prisma.vaultFolderItem.deleteMany({
-        where: { name: trimmed },
+        where: { name: { equals: trimmed, mode: 'insensitive' } },
       });
     } catch (e) {
-      console.warn('Prisma deleteVaultFolder fallback:', e.message);
+      handlePrismaWriteError(e, 'deleteVaultFolder');
     }
   }
 
@@ -2020,7 +2228,7 @@ export async function deleteVaultFolder(folderName, moveToFolder = '') {
         update: { content: JSON.stringify(updatedNotes, null, 2) },
       });
     } catch (e) {
-      console.warn('Prisma deleteVaultFolder notes fallback:', e.message);
+      handlePrismaWriteError(e, 'deleteVaultFolder notes');
     }
   }
 

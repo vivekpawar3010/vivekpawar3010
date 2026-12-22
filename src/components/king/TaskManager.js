@@ -30,6 +30,21 @@ export default function TaskManager() {
   const [editingGoalTaskId, setEditingGoalTaskId] = useState(null);
   const [editGoalValue, setEditGoalValue] = useState(30);
 
+  // Full Task Edit modal state (for both Habit Streaks and General Tasks)
+  const [editingTask, setEditingTask] = useState(null);
+  const [editTaskForm, setEditTaskForm] = useState({
+    title: "",
+    category: "General",
+    priority: "Medium",
+    status: "todo",
+    dueDate: "",
+    goalDays: 30,
+    timerMinutes: 10,
+    minimumAction: "",
+    affirmation: "",
+  });
+  const [savingEdit, setSavingEdit] = useState(false);
+
   // Affirmation & Environment Lock-In Modal state
   const [affirmationModalHabit, setAffirmationModalHabit] = useState(null);
   const [envChecklist, setEnvChecklist] = useState({
@@ -56,7 +71,8 @@ export default function TaskManager() {
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [statusToast, setStatusToast] = useState(null);
 
-  const todayStr = new Date().toISOString().split("T")[0];
+  const nowDate = new Date();
+  const todayStr = `${nowDate.getFullYear()}-${String(nowDate.getMonth() + 1).padStart(2, "0")}-${String(nowDate.getDate()).padStart(2, "0")}`;
 
   const showToast = (message, type = "success") => {
     setStatusToast({ message, type });
@@ -101,7 +117,7 @@ export default function TaskManager() {
   // ── Load Tasks and Evaluations ─────────────────────────────────────────────
   const loadTasksAndEvaluations = useCallback(async () => {
     try {
-      const res = await fetch("/api/king/tasks");
+      const res = await fetch(`/api/king/tasks?t=${Date.now()}`, { cache: "no-store" });
       const data = await res.json();
       if (data.tasks) {
         setTasks(data.tasks);
@@ -255,7 +271,7 @@ export default function TaskManager() {
     );
 
     try {
-      await fetch("/api/king/tasks", {
+      const res = await fetch("/api/king/tasks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -264,7 +280,13 @@ export default function TaskManager() {
           meta: { topicsMasterList: updatedList },
         }),
       });
-      showToast(`Topic "${topicName}" updated in queue.`, "info");
+      const data = await res.json();
+      if (res.ok && data.success) {
+        showToast(`Topic "${topicName}" updated in queue.`, "info");
+      } else {
+        showToast(data.error || "Failed to save topic update.", "warning");
+        loadTasksAndEvaluations();
+      }
     } catch (err) {
       console.error("Error updating topic status", err);
       loadTasksAndEvaluations();
@@ -289,7 +311,7 @@ export default function TaskManager() {
     setNewTopicInput((prev) => ({ ...prev, [task.id]: "" }));
 
     try {
-      await fetch("/api/king/tasks", {
+      const res = await fetch("/api/king/tasks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -298,7 +320,13 @@ export default function TaskManager() {
           meta: { topicsMasterList: updatedList },
         }),
       });
-      showToast(`Added "${topicText}" to master queue.`, "success");
+      const data = await res.json();
+      if (res.ok && data.success) {
+        showToast(`Added "${topicText}" to master queue.`, "success");
+      } else {
+        showToast(data.error || "Failed to add topic to database.", "warning");
+        loadTasksAndEvaluations();
+      }
     } catch (err) {
       console.error("Error adding topic", err);
       loadTasksAndEvaluations();
@@ -460,6 +488,54 @@ export default function TaskManager() {
     }
   };
 
+  // ── Edit Task (Habit Streak or General Task) ────────────────────────────
+  const handleOpenEditTask = (task, e) => {
+    if (e) e.stopPropagation();
+    setEditingTask(task);
+    setEditTaskForm({
+      title: task.title || "",
+      category: task.category || "General",
+      priority: task.priority || "Medium",
+      status: task.status || "todo",
+      dueDate: task.dueDate || "",
+      goalDays: Number(task.goalDays) || 30,
+      timerMinutes: Number(task.timerMinutes) || 10,
+      minimumAction: task.minimumAction || "",
+      affirmation: task.affirmation || "",
+    });
+  };
+
+  const handleSaveTaskEdit = async (e) => {
+    e.preventDefault();
+    if (!editingTask || !editTaskForm.title.trim()) return;
+    setSavingEdit(true);
+
+    try {
+      const res = await fetch("/api/king/tasks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "update_task",
+          id: editingTask.id,
+          task: editTaskForm,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success && data.tasks) {
+        setTasks(data.tasks);
+        setEditingTask(null);
+        showToast("✓ Task updated & saved to database!", "success");
+      } else {
+        showToast(data.error || "Failed to update task.", "warning");
+      }
+    } catch (err) {
+      console.error("Error updating task:", err);
+      showToast("Network error updating task.", "warning");
+    } finally {
+      setSavingEdit(false);
+    }
+  };
+
   // ── Update General Task Status ────────────────────────────────────────────
   const handleUpdateStatus = async (id, currentStatus) => {
     const nextStatusMap = {
@@ -474,7 +550,7 @@ export default function TaskManager() {
     );
 
     try {
-      await fetch("/api/king/tasks", {
+      const res = await fetch("/api/king/tasks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -483,9 +559,17 @@ export default function TaskManager() {
           status: nextStatus,
         }),
       });
-      showToast(`Task moved to ${nextStatus.replace("_", " ")}.`, "info");
+      const data = await res.json();
+      if (res.ok && data.success) {
+        if (data.tasks) setTasks(data.tasks);
+        showToast(`Task moved to ${nextStatus.replace("_", " ")}.`, "info");
+      } else {
+        showToast(data.error || "Failed to update task status.", "warning");
+        loadTasksAndEvaluations();
+      }
     } catch (err) {
       console.error("Error updating status", err);
+      showToast("Network error updating task status.", "warning");
       loadTasksAndEvaluations();
     }
   };
@@ -497,14 +581,22 @@ export default function TaskManager() {
 
     setTasks((prev) => prev.filter((t) => t.id !== id));
     try {
-      await fetch("/api/king/tasks", {
+      const res = await fetch("/api/king/tasks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "delete", id }),
       });
-      showToast(`Task "${title}" deleted.`, "info");
+      const data = await res.json();
+      if (res.ok && data.success) {
+        if (data.tasks) setTasks(data.tasks);
+        showToast(`Task "${title}" deleted.`, "info");
+      } else {
+        showToast(data.error || "Failed to delete task.", "warning");
+        loadTasksAndEvaluations();
+      }
     } catch (err) {
       console.error("Error deleting task", err);
+      showToast("Network error deleting task.", "warning");
       loadTasksAndEvaluations();
     }
   };
@@ -902,9 +994,28 @@ export default function TaskManager() {
                           gap: 6,
                         }}
                       >
-                        <div>
-                          <strong style={{ color: "var(--text-primary)" }}>Why:</strong>{" "}
-                          <span style={{ color: "var(--text-secondary)" }}>{task.why}</span>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
+                          <div>
+                            <strong style={{ color: "var(--text-primary)" }}>Why:</strong>{" "}
+                            <span style={{ color: "var(--text-secondary)" }}>{task.why}</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={(e) => handleOpenEditTask(task, e)}
+                            style={{
+                              background: "var(--bg-base)",
+                              border: "1px solid var(--border-subtle)",
+                              borderRadius: 6,
+                              padding: "3px 9px",
+                              fontSize: 11,
+                              fontWeight: 700,
+                              color: "var(--text-primary)",
+                              cursor: "pointer",
+                              whiteSpace: "nowrap",
+                            }}
+                          >
+                            ✏️ Edit Task
+                          </button>
                         </div>
                         <div>
                           <strong style={{ color: "var(--text-primary)" }}>Fix Do Everyday:</strong>{" "}
@@ -1362,17 +1473,307 @@ export default function TaskManager() {
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={(e) => handleDeleteTask(task.id, task.title, e)}
-                    style={{ background: "transparent", border: "none", color: "#f43f5e", cursor: "pointer", fontSize: 13 }}
-                  >
-                    ✕
-                  </button>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <button
+                      type="button"
+                      onClick={(e) => handleOpenEditTask(task, e)}
+                      style={{
+                        background: "var(--bg-base)",
+                        border: "1px solid var(--border-subtle)",
+                        borderRadius: 6,
+                        padding: "3px 8px",
+                        fontSize: 11,
+                        fontWeight: 700,
+                        color: "var(--text-primary)",
+                        cursor: "pointer",
+                      }}
+                    >
+                      ✏️ Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => handleDeleteTask(task.id, task.title, e)}
+                      style={{ background: "transparent", border: "none", color: "#f43f5e", cursor: "pointer", fontSize: 13 }}
+                    >
+                      ✕
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
           )}
+        </div>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          MODAL: EDIT TASK (HABIT STREAK OR GENERAL TASK)
+      ════════════════════════════════════════════════════════════════════════ */}
+      {editingTask && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0, 0, 0, 0.8)",
+            backdropFilter: "blur(8px)",
+            zIndex: 9999,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "1rem",
+          }}
+        >
+          <form
+            onSubmit={handleSaveTaskEdit}
+            className="glass-card"
+            style={{
+              width: "min(540px, 94vw)",
+              maxHeight: "88vh",
+              overflowY: "auto",
+              padding: "1.6rem",
+              borderRadius: 14,
+              background: "var(--bg-surface)",
+              border: "2px solid var(--accent-brand)",
+              display: "grid",
+              gap: 12,
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <h3 style={{ fontSize: "1.15rem", margin: 0, fontWeight: 900, color: "var(--text-primary)" }}>
+                ✏️ Edit Task
+              </h3>
+              <button
+                type="button"
+                onClick={() => setEditingTask(null)}
+                style={{ background: "transparent", border: "none", color: "var(--text-secondary)", fontSize: 18, cursor: "pointer" }}
+              >
+                ✕
+              </button>
+            </div>
+
+            <div>
+              <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--text-secondary)", marginBottom: 4 }}>
+                Task Title *
+              </label>
+              <input
+                type="text"
+                required
+                value={editTaskForm.title}
+                onChange={(e) => setEditTaskForm((p) => ({ ...p, title: e.target.value }))}
+                style={{
+                  width: "100%",
+                  padding: "8px 10px",
+                  background: "var(--input-bg)",
+                  border: "1px solid var(--border-light)",
+                  borderRadius: 6,
+                  color: "var(--text-primary)",
+                  fontSize: "0.9rem",
+                }}
+              />
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 10 }}>
+              <div>
+                <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--text-secondary)", marginBottom: 4 }}>
+                  Priority
+                </label>
+                <select
+                  value={editTaskForm.priority}
+                  onChange={(e) => setEditTaskForm((p) => ({ ...p, priority: e.target.value }))}
+                  style={{
+                    width: "100%",
+                    padding: "8px 10px",
+                    background: "var(--input-bg)",
+                    border: "1px solid var(--border-light)",
+                    borderRadius: 6,
+                    color: "var(--text-primary)",
+                    fontSize: "0.85rem",
+                  }}
+                >
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+
+              <div>
+                <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--text-secondary)", marginBottom: 4 }}>
+                  Status
+                </label>
+                <select
+                  value={editTaskForm.status}
+                  onChange={(e) => setEditTaskForm((p) => ({ ...p, status: e.target.value }))}
+                  style={{
+                    width: "100%",
+                    padding: "8px 10px",
+                    background: "var(--input-bg)",
+                    border: "1px solid var(--border-light)",
+                    borderRadius: 6,
+                    color: "var(--text-primary)",
+                    fontSize: "0.85rem",
+                  }}
+                >
+                  <option value="todo">To Do</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+
+              {editTaskForm.category !== "Streak" && (
+                <div>
+                  <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--text-secondary)", marginBottom: 4 }}>
+                    Category
+                  </label>
+                  <select
+                    value={editTaskForm.category}
+                    onChange={(e) => setEditTaskForm((p) => ({ ...p, category: e.target.value }))}
+                    style={{
+                      width: "100%",
+                      padding: "8px 10px",
+                      background: "var(--input-bg)",
+                      border: "1px solid var(--border-light)",
+                      borderRadius: 6,
+                      color: "var(--text-primary)",
+                      fontSize: "0.85rem",
+                    }}
+                  >
+                    <option value="General">General</option>
+                    <option value="LeetCode">LeetCode / DSA</option>
+                    <option value="Projects">Projects</option>
+                    <option value="College">College</option>
+                    <option value="Career">Career</option>
+                  </select>
+                </div>
+              )}
+            </div>
+
+            {editTaskForm.category === "Streak" ? (
+              <>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                  <div>
+                    <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--text-secondary)", marginBottom: 4 }}>
+                      Goal Days
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      max="365"
+                      value={editTaskForm.goalDays}
+                      onChange={(e) => setEditTaskForm((p) => ({ ...p, goalDays: Number(e.target.value) || 30 }))}
+                      style={{
+                        width: "100%",
+                        padding: "8px 10px",
+                        background: "var(--input-bg)",
+                        border: "1px solid var(--border-light)",
+                        borderRadius: 6,
+                        color: "var(--text-primary)",
+                        fontSize: "0.85rem",
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--text-secondary)", marginBottom: 4 }}>
+                      Focus Timer (Minutes)
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      max="180"
+                      value={editTaskForm.timerMinutes}
+                      onChange={(e) => setEditTaskForm((p) => ({ ...p, timerMinutes: Number(e.target.value) || 10 }))}
+                      style={{
+                        width: "100%",
+                        padding: "8px 10px",
+                        background: "var(--input-bg)",
+                        border: "1px solid var(--border-light)",
+                        borderRadius: 6,
+                        color: "var(--text-primary)",
+                        fontSize: "0.85rem",
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--text-secondary)", marginBottom: 4 }}>
+                    Fix Do Everyday
+                  </label>
+                  <input
+                    type="text"
+                    value={editTaskForm.minimumAction}
+                    onChange={(e) => setEditTaskForm((p) => ({ ...p, minimumAction: e.target.value }))}
+                    style={{
+                      width: "100%",
+                      padding: "8px 10px",
+                      background: "var(--input-bg)",
+                      border: "1px solid var(--border-light)",
+                      borderRadius: 6,
+                      color: "var(--text-primary)",
+                      fontSize: "0.85rem",
+                    }}
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--text-secondary)", marginBottom: 4 }}>
+                    Daily Affirmation
+                  </label>
+                  <input
+                    type="text"
+                    value={editTaskForm.affirmation}
+                    onChange={(e) => setEditTaskForm((p) => ({ ...p, affirmation: e.target.value }))}
+                    style={{
+                      width: "100%",
+                      padding: "8px 10px",
+                      background: "var(--input-bg)",
+                      border: "1px solid var(--border-light)",
+                      borderRadius: 6,
+                      color: "var(--text-primary)",
+                      fontSize: "0.85rem",
+                    }}
+                  />
+                </div>
+              </>
+            ) : (
+              <div>
+                <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--text-secondary)", marginBottom: 4 }}>
+                  Due Date
+                </label>
+                <input
+                  type="text"
+                  value={editTaskForm.dueDate}
+                  onChange={(e) => setEditTaskForm((p) => ({ ...p, dueDate: e.target.value }))}
+                  style={{
+                    width: "100%",
+                    padding: "8px 10px",
+                    background: "var(--input-bg)",
+                    border: "1px solid var(--border-light)",
+                    borderRadius: 6,
+                    color: "var(--text-primary)",
+                    fontSize: "0.85rem",
+                  }}
+                />
+              </div>
+            )}
+
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 6 }}>
+              <button
+                type="button"
+                onClick={() => setEditingTask(null)}
+                className="btn-secondary"
+                style={{ padding: "7px 16px", fontSize: "0.85rem" }}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={savingEdit}
+                className="btn-lime"
+                style={{ padding: "7px 20px", fontSize: "0.85rem", fontWeight: 800 }}
+              >
+                {savingEdit ? "Saving..." : "Save Changes"}
+              </button>
+            </div>
+          </form>
         </div>
       )}
 

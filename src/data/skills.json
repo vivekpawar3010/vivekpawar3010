@@ -3,65 +3,232 @@
     "category": "Programming Languages",
     "icon": "Code2",
     "items": [
-      { "name": "Java", "level": "Advanced", "badge": "Primary", "percentage": 90 },
-      { "name": "JavaScript (ES6+)", "level": "Advanced", "badge": "Primary", "percentage": 92 },
-      { "name": "C++", "level": "Intermediate", "badge": "DSA", "percentage": 82 },
-      { "name": "Python", "level": "Intermediate", "percentage": 84 },
-      { "name": "SQL", "level": "Intermediate", "percentage": 86 }
+      {
+        "id": "cmw01wzsb0000fro2bx99jhvz",
+        "name": "Java",
+        "level": "Advanced",
+        "badge": "Primary",
+        "percentage": 90
+      },
+      {
+        "id": "cmw01wzyg0001fro2uwm5rjg3",
+        "name": "JavaScript (ES6+)",
+        "level": "Advanced",
+        "badge": "Primary",
+        "percentage": 92
+      },
+      {
+        "id": "cmw01x00s0002fro2si1js61m",
+        "name": "C++",
+        "level": "Intermediate",
+        "badge": "DSA",
+        "percentage": 82
+      },
+      {
+        "id": "cmw01x0340003fro2s253wgql",
+        "name": "Python",
+        "level": "Intermediate",
+        "badge": null,
+        "percentage": 84
+      },
+      {
+        "id": "cmw01x06w0004fro214hdqhnc",
+        "name": "SQL",
+        "level": "Intermediate",
+        "badge": null,
+        "percentage": 86
+      }
     ]
   },
   {
     "category": "Frontend Development",
     "icon": "Palette",
     "items": [
-      { "name": "React.js", "level": "Advanced", "badge": "Primary", "percentage": 93 },
-      { "name": "Next.js (App Router)", "level": "Advanced", "badge": "Primary", "percentage": 91 },
-      { "name": "HTML5 & CSS3", "level": "Advanced", "percentage": 95 },
-      { "name": "Responsive UI/UX", "level": "Advanced", "percentage": 89 },
-      { "name": "Tailwind CSS & Vanilla CSS", "level": "Intermediate", "percentage": 94 }
+      {
+        "id": "cmw01x09k0005fro2wd03mwy2",
+        "name": "React.js",
+        "level": "Advanced",
+        "badge": "Primary",
+        "percentage": 93
+      },
+      {
+        "id": "cmw01x0c50006fro2t8mefzof",
+        "name": "Next.js (App Router)",
+        "level": "Advanced",
+        "badge": "Primary",
+        "percentage": 91
+      },
+      {
+        "id": "cmw01x0em0007fro2j9li5243",
+        "name": "HTML5 & CSS3",
+        "level": "Advanced",
+        "badge": null,
+        "percentage": 95
+      },
+      {
+        "id": "cmw01x0h70008fro2m5zvq65w",
+        "name": "Responsive UI/UX",
+        "level": "Advanced",
+        "badge": null,
+        "percentage": 89
+      },
+      {
+        "id": "cmw01x0jl0009fro2fdwybm3v",
+        "name": "Tailwind CSS & Vanilla CSS",
+        "level": "Intermediate",
+        "badge": null,
+        "percentage": 94
+      }
     ]
   },
   {
     "category": "Backend & APIs",
     "icon": "Cpu",
     "items": [
-      { "name": "Node.js", "level": "Advanced", "percentage": 88 },
-      { "name": "Express.js", "level": "Advanced", "percentage": 87 },
-      { "name": "RESTful APIs", "level": "Advanced", "percentage": 92 },
-      { "name": "GraphQL APIs", "level": "Intermediate", "percentage": 78 },
-      { "name": "Next.js API Routes", "level": "Advanced", "percentage": 90 }
+      {
+        "id": "cmw01x0m6000afro2ltvv4mm3",
+        "name": "Node.js",
+        "level": "Advanced",
+        "badge": null,
+        "percentage": 88
+      },
+      {
+        "id": "cmw01x0oj000bfro29xqho0lm",
+        "name": "Express.js",
+        "level": "Advanced",
+        "badge": null,
+        "percentage": 87
+      },
+      {
+        "id": "cmw01x0qz000cfro2wmdz5u6b",
+        "name": "RESTful APIs",
+        "level": "Advanced",
+        "badge": null,
+        "percentage": 92
+      },
+      {
+        "id": "cmw01x0te000dfro2rm7l56c8",
+        "name": "GraphQL APIs",
+        "level": "Intermediate",
+        "badge": null,
+        "percentage": 78
+      },
+      {
+        "id": "cmw01x0vu000efro2q0soauej",
+        "name": "Next.js API Routes",
+        "level": "Advanced",
+        "badge": null,
+        "percentage": 90
+      }
     ]
   },
   {
     "category": "Mobile & Android",
     "icon": "Smartphone",
     "items": [
-      { "name": "Android App Development", "level": "Intermediate", "badge": "Active", "percentage": 85 },
-      { "name": "Java for Android", "level": "Intermediate", "percentage": 86 },
-      { "name": "Firebase (Auth, DB)", "level": "Intermediate", "percentage": 88 },
-      { "name": "XML UI Layouts", "level": "Intermediate", "percentage": 82 }
+      {
+        "id": "cmw01x0yd000ffro2f7h1eyb5",
+        "name": "Android App Development",
+        "level": "Intermediate",
+        "badge": "Active",
+        "percentage": 85
+      },
+      {
+        "id": "cmw01x111000gfro2py7skzrx",
+        "name": "Java for Android",
+        "level": "Intermediate",
+        "badge": null,
+        "percentage": 86
+      },
+      {
+        "id": "cmw01x139000hfro2134oq97m",
+        "name": "Firebase (Auth, DB)",
+        "level": "Intermediate",
+        "badge": null,
+        "percentage": 88
+      },
+      {
+        "id": "cmw01x15n000ifro2d4bqh15b",
+        "name": "XML UI Layouts",
+        "level": "Intermediate",
+        "badge": null,
+        "percentage": 82
+      }
     ]
   },
   {
     "category": "Databases & Tools",
     "icon": "Database",
     "items": [
-      { "name": "MongoDB", "level": "Intermediate", "percentage": 84 },
-      { "name": "MySQL", "level": "Intermediate", "percentage": 86 },
-      { "name": "Git & GitHub", "level": "Advanced", "percentage": 91 },
-      { "name": "Postman", "level": "Intermediate", "percentage": 89 },
-      { "name": "Vercel & Turbopack", "level": "Intermediate", "percentage": 87 }
+      {
+        "id": "cmw01x184000jfro2zdk7hi0a",
+        "name": "MongoDB",
+        "level": "Intermediate",
+        "badge": null,
+        "percentage": 84
+      },
+      {
+        "id": "cmw01x1ap000kfro2jt4zrszn",
+        "name": "MySQL",
+        "level": "Intermediate",
+        "badge": null,
+        "percentage": 86
+      },
+      {
+        "id": "cmw01x1d2000lfro2py5dgq35",
+        "name": "Git & GitHub",
+        "level": "Advanced",
+        "badge": null,
+        "percentage": 91
+      },
+      {
+        "id": "cmw01x1fm000mfro2dmd4qemf",
+        "name": "Postman",
+        "level": "Intermediate",
+        "badge": null,
+        "percentage": 89
+      },
+      {
+        "id": "cmw01x1i3000nfro27alr814v",
+        "name": "Vercel & Turbopack",
+        "level": "Intermediate",
+        "badge": null,
+        "percentage": 87
+      }
     ]
   },
   {
     "category": "DSA & Core CS",
     "icon": "Binary",
     "items": [
-      { "name": "Data Structures & Algorithms", "level": "Strong", "badge": "LeetCode", "percentage": 92 },
-      { "name": "Problem Solving", "level": "Strong", "percentage": 90 },
-      { "name": "Object-Oriented Programming (OOP)", "level": "Strong", "percentage": 91 },
-      { "name": "System Design Basics", "level": "Learning", "percentage": 79 }
+      {
+        "id": "cmw01x1kb000ofro21m23lzjb",
+        "name": "Data Structures & Algorithms",
+        "level": "Strong",
+        "badge": "LeetCode",
+        "percentage": 92
+      },
+      {
+        "id": "cmw01x1mx000pfro28cq1q13l",
+        "name": "Problem Solving",
+        "level": "Strong",
+        "badge": null,
+        "percentage": 90
+      },
+      {
+        "id": "cmw01x1pb000qfro2g0gm0rfz",
+        "name": "Object-Oriented Programming (OOP)",
+        "level": "Strong",
+        "badge": null,
+        "percentage": 91
+      },
+      {
+        "id": "cmw01x1ru000rfro2es9xsnra",
+        "name": "System Design Basics",
+        "level": "Learning",
+        "badge": null,
+        "percentage": 79
+      }
     ]
   }
 ]
-

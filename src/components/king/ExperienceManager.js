@@ -119,15 +119,18 @@ export default function ExperienceManager() {
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (data.internships) {
+      if (res.ok && data.internships) {
         setInternships(data.internships);
         setShowInternshipForm(false);
         setEditingInternshipId(null);
         setFeedback(editingInternshipId ? "Internship updated!" : "New internship added!");
         setTimeout(() => setFeedback(""), 3500);
+      } else {
+        alert(data.error || "Failed to save internship.");
       }
     } catch (err) {
       console.error("Error saving internship:", err);
+      alert("Network error saving internship.");
     }
   };
 
@@ -141,10 +144,12 @@ export default function ExperienceManager() {
         body: JSON.stringify({ action: "delete_internship", id }),
       });
       const data = await res.json();
-      if (data.internships) {
+      if (res.ok && data.internships) {
         setInternships(data.internships);
         setFeedback(`Deleted "${role}"`);
         setTimeout(() => setFeedback(""), 3000);
+      } else {
+        alert(data.error || "Failed to delete internship.");
       }
     } catch (err) {
       console.error("Error deleting internship:", err);
@@ -189,15 +194,18 @@ export default function ExperienceManager() {
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (data.achievements) {
+      if (res.ok && data.achievements) {
         setAchievements(data.achievements);
         setShowAchievementForm(false);
         setEditingAchievementId(null);
         setFeedback(editingAchievementId ? "Achievement updated!" : "New achievement added!");
         setTimeout(() => setFeedback(""), 3500);
+      } else {
+        alert(data.error || "Failed to save achievement.");
       }
     } catch (err) {
       console.error("Error saving achievement:", err);
+      alert("Network error saving achievement.");
     }
   };
 
@@ -211,10 +219,12 @@ export default function ExperienceManager() {
         body: JSON.stringify({ action: "delete_achievement", id }),
       });
       const data = await res.json();
-      if (data.achievements) {
+      if (res.ok && data.achievements) {
         setAchievements(data.achievements);
         setFeedback(`Deleted "${title}"`);
         setTimeout(() => setFeedback(""), 3000);
+      } else {
+        alert(data.error || "Failed to delete achievement.");
       }
     } catch (err) {
       console.error("Error deleting achievement:", err);

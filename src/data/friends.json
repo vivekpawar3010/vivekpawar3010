@@ -1,52 +1,119 @@
 [
   {
+    "id": "cmxytbeal00002pqjl9zqj2ad",
     "username": "vivek_pawar-3010",
     "name": "Vivek Pawar (You)",
-    "isUser": true
+    "isUser": true,
+    "totalSolved": 0,
+    "easySolved": 0,
+    "mediumSolved": 0,
+    "hardSolved": 0,
+    "ranking": null,
+    "createdAt": "2026-12-22T14:41:57.790Z",
+    "updatedAt": "2026-12-22T14:41:57.790Z"
   },
   {
+    "id": "cmxytbfkd00012pqjl8og6egm",
     "username": "8010435161",
     "name": "Ipper",
-    "isUser": false
+    "isUser": false,
+    "totalSolved": 0,
+    "easySolved": 0,
+    "mediumSolved": 0,
+    "hardSolved": 0,
+    "ranking": null,
+    "createdAt": "2026-12-22T14:41:59.438Z",
+    "updatedAt": "2026-12-22T14:41:59.438Z"
   },
   {
+    "id": "cmxytbg2w00022pqjldec71od",
     "username": "bharati_2601",
     "name": "Bharati",
-    "isUser": false
+    "isUser": false,
+    "totalSolved": 0,
+    "easySolved": 0,
+    "mediumSolved": 0,
+    "hardSolved": 0,
+    "ranking": null,
+    "createdAt": "2026-12-22T14:42:00.104Z",
+    "updatedAt": "2026-12-22T14:42:00.104Z"
   },
   {
-    "username": "AjinkyaSurvase",
-    "name": "Ajinkya",
-    "isUser": false
-  },
-  {
+    "id": "cmxytbhdl00042pqjsmylocaz",
     "username": "RituJadhav",
     "name": "RituJadhav",
-    "isUser": false
+    "isUser": false,
+    "totalSolved": 0,
+    "easySolved": 0,
+    "mediumSolved": 0,
+    "hardSolved": 0,
+    "ranking": null,
+    "createdAt": "2026-12-22T14:42:01.786Z",
+    "updatedAt": "2026-12-22T14:42:01.786Z"
   },
   {
+    "id": "cmxytbi6i00052pqjqm47at1m",
     "username": "star_chaitanya",
     "name": "star_chaitanya",
-    "isUser": false
+    "isUser": false,
+    "totalSolved": 0,
+    "easySolved": 0,
+    "mediumSolved": 0,
+    "hardSolved": 0,
+    "ranking": null,
+    "createdAt": "2026-12-22T14:42:02.826Z",
+    "updatedAt": "2026-12-22T14:42:02.826Z"
   },
   {
+    "id": "cmxytbj2f00062pqjec3bxed8",
     "username": "ShindeVishwajit",
     "name": "ShindeVishwajit",
-    "isUser": false
+    "isUser": false,
+    "totalSolved": 0,
+    "easySolved": 0,
+    "mediumSolved": 0,
+    "hardSolved": 0,
+    "ranking": null,
+    "createdAt": "2026-12-22T14:42:03.975Z",
+    "updatedAt": "2026-12-22T14:42:03.975Z"
   },
   {
+    "id": "cmxytbjw000072pqjy8jgu34f",
     "username": "Pratiksha0919",
     "name": "Pratiksha0919",
-    "isUser": false
+    "isUser": false,
+    "totalSolved": 0,
+    "easySolved": 0,
+    "mediumSolved": 0,
+    "hardSolved": 0,
+    "ranking": null,
+    "createdAt": "2026-12-22T14:42:05.040Z",
+    "updatedAt": "2026-12-22T14:42:05.040Z"
   },
   {
+    "id": "cmxytbkpi00082pqjm0x0nabo",
     "username": "Namrata_Pawar",
     "name": "Namrata_Pawar",
-    "isUser": false
+    "isUser": false,
+    "totalSolved": 0,
+    "easySolved": 0,
+    "mediumSolved": 0,
+    "hardSolved": 0,
+    "ranking": null,
+    "createdAt": "2026-12-22T14:42:06.103Z",
+    "updatedAt": "2026-12-22T14:42:06.103Z"
   },
   {
+    "id": "cmxytblfu00092pqj0oynlezo",
     "username": "S_yash",
     "name": "S_yash",
-    "isUser": false
+    "isUser": false,
+    "totalSolved": 0,
+    "easySolved": 0,
+    "mediumSolved": 0,
+    "hardSolved": 0,
+    "ranking": null,
+    "createdAt": "2026-12-22T14:42:07.051Z",
+    "updatedAt": "2026-12-22T14:42:07.051Z"
   }
 ]

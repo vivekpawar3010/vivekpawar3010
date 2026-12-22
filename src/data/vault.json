@@ -1,18 +1,8 @@
 [
   {
-    "id": "note-1793534693896",
-    "title": "Dipak Pawar",
-    "category": "Send Sms On 5 Nov",
-    "content": "i will write it after some time\n",
-    "pinned": true,
-    "color": "cyan",
-    "createdAt": "2026-11-01T12:04:53.896Z",
-    "updatedAt": "2026-11-01T12:05:02.143Z"
-  },
-  {
     "id": "note-2",
     "title": "System Design Principles for Modern Web & Microservices",
-    "category": "",
+    "category": "General",
     "content": "### Core Fundamentals\n1. **Horizontal vs Vertical Scaling**: Prefer stateless services horizontally scaled with NGINX / Cloudflare edge.\n2. **Caching (Cache-Aside Pattern)**: Read from Redis first; if miss, query PostgreSQL and write back to Redis with TTL.\n3. **Database Sharding & Read Replicas**: Separate heavy read analytics from primary transactional writes.\n4. **Idempotency Keys**: Use UUID headers for payment/booking mutations to prevent double submission.\n5. **Rate Limiting**: Token Bucket / Leaky Bucket algorithm at API gateway level.",
     "pinned": true,
     "color": "purple",
@@ -22,7 +12,7 @@
   {
     "id": "note-1793026600763",
     "title": "Dynamic Programming Patterns 2026",
-    "category": "",
+    "category": "General",
     "content": "### Knapsac### Dynamic Programming 2026 - Knapsack and LCS patterns memoization and tabulation.",
     "pinned": true,
     "color": "cyan",
@@ -30,9 +20,99 @@
     "updatedAt": "2026-11-01T05:13:05.654Z"
   },
   {
+    "id": "note-1793881617111",
+    "title": "Sk",
+    "category": "Send Sms On 5 Nov",
+    "content": "",
+    "pinned": false,
+    "color": "cyan",
+    "createdAt": "2026-11-05T12:26:57.111Z",
+    "updatedAt": "2026-11-05T12:26:57.111Z"
+  },
+  {
+    "id": "note-1793534693896",
+    "title": "Dipak Pawar",
+    "category": "Send Sms On 5 Nov",
+    "content": "Hi, I think you are doing well! \nI am sending this sms just say Thank You and Sorry!\nThank you for inspring me and helping me in my jouerny.\nThe special thing i learn form you is some time we have to keep some thing secret till not achived.\nSorry for some times not declaring the my words proerly because of that you have to resolve more problems. From now i will try to present my words with my full confidece.\nAlso sorry for missbihaving with you some time. \nSo Thank You and keep leaning keep exploring. ",
+    "pinned": false,
+    "color": "cyan",
+    "createdAt": "2026-11-01T12:04:53.896Z",
+    "updatedAt": "2026-11-05T12:26:33.175Z"
+  },
+  {
+    "id": "note-1793881563208",
+    "title": "Ronge",
+    "category": "Send Sms On 5 Nov",
+    "content": "",
+    "pinned": false,
+    "color": "cyan",
+    "createdAt": "2026-11-05T12:26:03.208Z",
+    "updatedAt": "2026-11-05T12:26:03.208Z"
+  },
+  {
+    "id": "note-1793881434903",
+    "title": "Vijay Patil",
+    "category": "Send Sms On 5 Nov",
+    "content": "",
+    "pinned": false,
+    "color": "cyan",
+    "createdAt": "2026-11-05T12:23:54.903Z",
+    "updatedAt": "2026-11-05T12:23:54.903Z"
+  },
+  {
+    "id": "note-1793881422909",
+    "title": "Shira",
+    "category": "Send Sms On 5 Nov",
+    "content": "",
+    "pinned": false,
+    "color": "cyan",
+    "createdAt": "2026-11-05T12:23:42.909Z",
+    "updatedAt": "2026-11-05T12:23:42.909Z"
+  },
+  {
+    "id": "note-1793881417357",
+    "title": "Malavde Anna",
+    "category": "Send Sms On 5 Nov",
+    "content": "",
+    "pinned": false,
+    "color": "cyan",
+    "createdAt": "2026-11-05T12:23:37.357Z",
+    "updatedAt": "2026-11-05T12:23:37.357Z"
+  },
+  {
+    "id": "note-1793881399582",
+    "title": "Finance Manger",
+    "category": "Send Sms On 5 Nov",
+    "content": "",
+    "pinned": false,
+    "color": "cyan",
+    "createdAt": "2026-11-05T12:23:19.582Z",
+    "updatedAt": "2026-11-05T12:23:19.582Z"
+  },
+  {
+    "id": "note-1793881388069",
+    "title": "Pk",
+    "category": "Send Sms On 5 Nov",
+    "content": "hi\n",
+    "pinned": false,
+    "color": "cyan",
+    "createdAt": "2026-11-05T12:23:08.069Z",
+    "updatedAt": "2026-11-05T12:23:08.069Z"
+  },
+  {
+    "id": "note-1793881298471",
+    "title": "Siddharth",
+    "category": "Send Sms On 5 Nov",
+    "content": "Hi ",
+    "pinned": false,
+    "color": "cyan",
+    "createdAt": "2026-11-05T12:21:38.471Z",
+    "updatedAt": "2026-11-05T12:22:54.205Z"
+  },
+  {
     "id": "note-1",
     "title": "LeetCode Patterns & Templates (Sliding Window & Monotonic Stack)",
-    "category": "",
+    "category": "General",
     "content": "### 1. Sliding Window (Variable Size)\n```java\nint left = 0;\nfor (int right = 0; right < n; right++) {\n    // Add nums[right] to window state\n    while (windowConditionViolated) {\n        // Remove nums[left] from window\n        left++;\n    }\n    maxLen = Math.max(maxLen, right - left + 1);\n}\n```\n\n### 2. Monotonic Stack (Next Greater Element)\nUse a decreasing stack to find the next greater element in O(N) time.\n```java\nDeque<Integer> stack = new ArrayDeque<>();\nfor (int i = 0; i < nums.length; i++) {\n    while (!stack.isEmpty() && nums[stack.peek()] < nums[i]) {\n        res[stack.pop()] = nums[i];\n    }\n    stack.push(i);\n}\n```",
     "pinned": false,
     "color": "cyan",
@@ -42,7 +122,7 @@
   {
     "id": "note-4",
     "title": "Full-Stack Project Ideas & Next Steps",
-    "category": "",
+    "category": "Project Ideas",
     "content": "1. **Distributed Task Scheduler**: Go + Redis distributed lock worker pool with UI dashboard.\n2. **Native Android Algorithmic Flashcards**: Kotlin + Jetpack Compose app syncing with LeetCode submissions.\n3. **AI Code Reviewer GitHub Action**: Automated PR analysis checking algorithmic complexity and edge cases.",
     "pinned": false,
     "color": "amber",
@@ -52,7 +132,7 @@
   {
     "id": "note-3",
     "title": "STAR Behavioral Interview Stories (Projects at SVERI COE)",
-    "category": "",
+    "category": "Interview Prep",
     "content": "### Story 1: Pandharpur Darshan Real-Time Architecture\n- **Situation**: Pilgrims facing long queues and lack of live temple crowd visibility.\n- **Task**: Build an accessible, low-latency live crowd tracking and queue estimation platform.\n- **Action**: Developed responsive Next.js frontend with Firebase real-time listeners and offline caching.\n- **Result**: Reduced crowd query latency to under 200ms and served over 1,000+ local visitors.\n\n### Story 2: StudyBuddy AI Integration Challenge\n- **Situation**: Needed multi-turn conversational AI without ballooning API costs or latency.\n- **Task**: Optimize LLM prompt token usage and stream responses efficiently.\n- **Action**: Implemented Server-Sent Events (SSE) streaming and contextual sliding memory buffers.\n- **Result**: Achieved 60% faster initial token rendering and fluid user feedback.",
     "pinned": false,
     "color": "emerald",

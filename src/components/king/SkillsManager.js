@@ -67,13 +67,15 @@ export default function SkillsManager() {
         }),
       });
       const data = await res.json();
-      if (data.skills) {
+      if (res.ok && data.skills) {
         setSkills(data.skills);
         setName("");
         setBadge("");
         setPercentage(85);
         setFeedback(`Skill "${name}" added with ${percentage}% proficiency!`);
         setTimeout(() => setFeedback(""), 3500);
+      } else {
+        alert(data.error || "Failed to save skill.");
       }
     } catch (err) {
       console.error("Error adding skill", err);
@@ -120,13 +122,15 @@ export default function SkillsManager() {
         }),
       });
       const data = await res.json();
-      if (data.skills) {
+      if (res.ok && data.skills) {
         setSkills(data.skills);
         setCategory(trimmed);
         setNewCatName("");
         setShowNewCategory(false);
         setFeedback(`Category "${trimmed}" created!`);
         setTimeout(() => setFeedback(""), 3500);
+      } else {
+        alert(data.error || "Failed to create category.");
       }
     } catch (err) {
       console.error("Error adding category:", err);

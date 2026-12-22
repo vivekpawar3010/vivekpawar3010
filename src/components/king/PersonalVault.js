@@ -184,7 +184,7 @@ export default function PersonalVault() {
       });
 
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         if (data.folders) setFolders(data.folders);
         if (data.notes) setNotes(data.notes);
         if (activeFolder === renamingFolder) {
@@ -193,6 +193,8 @@ export default function PersonalVault() {
         setRenamingFolder(null);
         setRenameValue("");
         showStatus(`Folder renamed to "${newName}".`);
+      } else {
+        alert(data.error || "Failed to rename folder.");
       }
     } catch (err) {
       console.error("Error renaming folder:", err);
@@ -217,11 +219,13 @@ export default function PersonalVault() {
       });
 
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         setFolders(data.folders || []);
         if (data.notes) setNotes(data.notes);
         if (activeFolder === folderName) setActiveFolder(null);
         showStatus(`Folder "${folderName}" deleted. No demo folders re-created.`);
+      } else {
+        alert(data.error || "Failed to delete folder.");
       }
     } catch (err) {
       console.error("Error deleting folder:", err);
@@ -241,11 +245,13 @@ export default function PersonalVault() {
       });
 
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         if (data.notes) setNotes(data.notes);
         if (data.folders) setFolders(data.folders);
         setMovingNoteId(null);
         showStatus(`Note moved to folder "${targetFolder || "Uncategorized"}"!`);
+      } else {
+        alert(data.error || "Failed to move note.");
       }
     } catch (err) {
       console.error("Error moving note:", err);

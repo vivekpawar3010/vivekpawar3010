@@ -17,9 +17,9 @@ export default function LeetCodeFriends() {
   const loadData = useCallback(async (cookie = sessionCookie) => {
     try {
       const url = cookie
-        ? `/api/king/leetcode-friends?session=${encodeURIComponent(cookie)}`
-        : `/api/king/leetcode-friends`;
-      const res = await fetch(url);
+        ? `/api/king/leetcode-friends?session=${encodeURIComponent(cookie)}&t=${Date.now()}`
+        : `/api/king/leetcode-friends?t=${Date.now()}`;
+      const res = await fetch(url, { cache: "no-store" });
       const data = await res.json();
       if (data.leaderboard) {
         setLeaderboard(data.leaderboard);
@@ -57,11 +57,18 @@ export default function LeetCodeFriends() {
       });
 
       const data = await res.json();
-      if (res.ok) {
+      if (res.ok && data.success) {
         setMessage(data.message || "Friend added successfully!");
         setNewUsername("");
         setNewName("");
-        loadData();
+        if (data.friend) {
+          setLeaderboard((prev) => {
+            const next = [...prev.filter((f) => f.username.toLowerCase() !== data.friend.username.toLowerCase()), data.friend];
+            next.sort((a, b) => (b.totalSolved || 0) - (a.totalSolved || 0));
+            return next.map((item, idx) => ({ ...item, leaderboardRank: idx + 1 }));
+          });
+        }
+        await loadData();
       } else {
         setError(data.error || "Failed to add friend");
       }
@@ -74,6 +81,8 @@ export default function LeetCodeFriends() {
 
   const handleDeleteFriend = async (username) => {
     if (!confirm(`Remove ${username} from your tracked friends?`)) return;
+    setError("");
+    setMessage("");
 
     try {
       const res = await fetch("/api/king/leetcode-friends", {
@@ -82,9 +91,14 @@ export default function LeetCodeFriends() {
         body: JSON.stringify({ action: "delete", username }),
       });
       const data = await res.json();
-      if (res.ok) {
+      if (res.ok && data.success) {
         setMessage(`Removed ${username}`);
-        loadData();
+        setLeaderboard((prev) =>
+          prev
+            .filter((f) => f.username.toLowerCase() !== username.toLowerCase())
+            .map((item, idx) => ({ ...item, leaderboardRank: idx + 1 }))
+        );
+        await loadData();
       } else {
         setError(data.error || "Failed to remove friend");
       }

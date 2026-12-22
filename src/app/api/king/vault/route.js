@@ -43,8 +43,8 @@ export async function POST(request) {
       if (!oldFolderName || !newFolderName) {
         return NextResponse.json({ error: 'Old and new folder names are required.' }, { status: 400 });
       }
-      const notes = await renameVaultFolder(oldFolderName, newFolderName);
-      const folders = await getVaultFolders();
+      const folders = await renameVaultFolder(oldFolderName, newFolderName);
+      const notes = await getVaultNotes();
       return NextResponse.json({ success: true, folders, notes });
     }
 
@@ -58,7 +58,7 @@ export async function POST(request) {
     }
 
     if (action === 'move_note') {
-      if (!id || !targetFolder) {
+      if (!id || targetFolder === undefined || targetFolder === null) {
         return NextResponse.json({ error: 'Note ID and target folder are required.' }, { status: 400 });
       }
       const notes = await moveVaultNoteFolder(id, targetFolder);
